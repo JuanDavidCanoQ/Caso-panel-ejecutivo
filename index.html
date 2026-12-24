@@ -5,7 +5,9 @@
 <meta property="og:image" content="https://caso-panel-ejecutivo.vercel.app/imagenes/portada.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238FA8FF%22/%3E%3Cstop offset=%221%22 stop-color=%22%237FD4F2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230B1120%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2210.5%22 fill=%22none%22 stroke=%22%23374863%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225.4%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2222.8%22 cy=%228%22 r=%222.2%22 fill=%22%237FD4F2%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ===== JDC-BASE v1 · INICIO · copiar idéntico desde el sistema de diseño; no editar en la página ===== */
 /* v1.1 (2026-11-21): contraste AA en tema claro (tokens X-text, --link), texto oscuro sobre degradado, sección activa en la barra */
@@ -372,7 +374,22 @@ body.modal-open{overflow:hidden}
 }
 
 /* --- Impresión: la navegación no se imprime --- */
-@media print{ .skip-link,.crumbs,.piece-nav,.nav-home{display:none!important} }
+/* Impresión y «Guardar como PDF»: todo el contenido visible, sin controles ni sombras. El tema claro lo pone js/jdc-nav.js */
+@media print{
+  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.particles-bg,.scroll-progress,.btn,.ampliar,.modal-back,
+  body::before,body::after,.sec-head::before,.sec-head::after,.panel::before{display:none!important}
+  html,body{background:none!important}
+  main{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .hero h1 em{background:none!important;color:var(--grad-a-text)!important}
+  .sec-head{position:static!important}
+  h1,h2,h3,.sec-head{break-after:avoid}
+  figure,img,svg,tr,.kpi,.panel{break-inside:avoid}
+  .tw,.gal{overflow:visible!important}
+  .gal{flex-wrap:wrap!important}
+  main svg,main table{min-width:0!important;max-width:100%!important}
+}
 /* ===== JDC-BASE v1 · FIN ===== */
 /* ===== Estilos propios de la página ===== */
 /* Solo lo propio de esta página: lo común (presentación,tarjetas,cifras,tablas,capturas,ventanas) viene de JDC-BASE v1.3 */
@@ -429,7 +446,7 @@ body.modal-open{overflow:hidden}
 html:not([lang="en"]) .en-only{display:none}
 @media screen and (max-width:900px){.dg{min-width:820px}}
 @media (max-width:520px){.mov{flex-direction:column;align-items:center}}
-@media print{body{width:1280px}h1 em,.ph{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--grad-a-text)!important}.sec-head,h3{break-after:avoid}.parte{break-before:page;margin-top:0}.wrap{padding:0 48px}.hero{padding-top:56px}section{padding-top:34px}.sec-head{margin-top:6px}.sec-title{font-size:var(--fs-h2)}.site-foot{padding:18px}.topnav,.scroll-progress,.particles-bg,#lb,.btn{display:none!important}.sec-head{position:static;box-shadow:none}section{break-inside:auto}.cap,.panel,.dgw{break-inside:avoid;box-shadow:none}.panel:hover,.cap:hover{transform:none}.reveal{opacity:1;transform:none}.wrap{padding-bottom:0}.sec-head::before,body::before,body::after{display:none}.sec-head::after{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media print{h1 em,.ph{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--grad-a-text)!important}.sec-head,h3{break-after:avoid}.parte{break-before:page;margin-top:0}section{padding-top:34px}.sec-head{margin-top:6px}.sec-title{font-size:var(--fs-h2)}.site-foot{padding:18px}.topnav,.scroll-progress,.particles-bg,#lb,.btn{display:none!important}.sec-head{position:static;box-shadow:none}section{break-inside:auto}.cap,.panel,.dgw{break-inside:avoid;box-shadow:none}.panel:hover,.cap:hover{transform:none}.reveal{opacity:1;transform:none}.wrap{padding-bottom:0}.sec-head::before,body::before,body::after{display:none}.sec-head::after{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}}
 /* JDC-EXCEPCION: texto de diagramas SVG (la geometría depende de estos tamaños) */
 .dg .bt{font:700 15px var(--sans);fill:var(--text)}
 .dg .bt.sm{font-size:14px}
@@ -655,6 +672,9 @@ try{var u=new URL(a.href);u.searchParams.set('lang',lang());u.searchParams.set('
 /* Brillo de la tarjeta: sigue al cursor */
 D.addEventListener('pointermove',function(e){var p=e.target.closest&&e.target.closest('.panel');if(!p)return;var r=p.getBoundingClientRect();
 p.style.setProperty('--px',e.clientX-r.left+'px');p.style.setProperty('--py',e.clientY-r.top+'px')},{passive:true});
+/* Al imprimir o guardar en PDF: siempre en tema claro; al terminar vuelve el que estaba */
+var osc=false;addEventListener('beforeprint',function(){if(B.classList.contains('theme-dark')){osc=true;B.classList.remove('theme-dark')}});
+addEventListener('afterprint',function(){if(osc){osc=false;B.classList.add('theme-dark')}});
 new MutationObserver(function(){textos();direccion()}).observe(H,{attributes:true,attributeFilter:['lang']});
 new MutationObserver(function(){textos();direccion()}).observe(B,{attributes:true,attributeFilter:['class']});
 window.JDC={textos:textos};textos()})();
