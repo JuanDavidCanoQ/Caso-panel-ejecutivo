@@ -516,6 +516,7 @@ body.app .vnote{margin:8px 0 0;font-size:var(--fs-label);line-height:1.5;color:v
 .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 16px}
 .cab > :first-child{flex:1 1 170px;min-width:0}
 .cab > .fila:last-child{margin-block:-7px}
+.cab.dos > .fila:last-child{margin-block:-4px 4px} /* el control quedó en su propia línea (lo marca jdc-app.js) */
 .cab > .fila > .case-more:last-child{margin-right:-10px}
 .cab.alto{align-items:flex-start}
 .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -980,13 +981,15 @@ addEventListener('afterprint',function(){if(osc){B.classList.add('theme-dark');D
 function entrar(v){var e=$('v-'+v);if(!e)return;e.classList.add('nueva');setTimeout(function(){e.classList.remove('nueva')},520)}
 /* Tablas que no caben en pantallas anchas: primero se juntan las columnas después se quitan las barritas y baja la letra a 12, y al final se desliza con el nombre fijo, como en el celular */
 function caber(c){var m=c.querySelector('table'),no=function(){return c.scrollWidth>c.clientWidth+1};if(!m)return;m.classList.remove('junta','sin-b');c.classList.remove('desl');if(innerWidth<861||!c.clientWidth)return;if(no())m.classList.add('junta');if(no())m.classList.add('sin-b');if(no())c.classList.add('desl')}
+/* Encabezado de tarjeta partido en dos líneas: el control deja de compensar su altura, para no pisar lo que sigue */
+function cabezas(){D.querySelectorAll('.vista:not([hidden]) .cab').forEach(function(c){var t=c.firstElementChild,f=c.lastElementChild;if(!t||f===t||!f.classList.contains('fila'))return;c.classList.remove('dos');if(f.offsetHeight&&f.offsetTop>=t.offsetTop+t.offsetHeight)c.classList.add('dos')})}
 function tablas(){D.querySelectorAll('.vista:not([hidden]) .tw').forEach(caber)}
 if(window.MutationObserver){var mo=new MutationObserver(function(L){var v=[];L.forEach(function(x){var c=x.target.closest('.tw');if(c&&v.indexOf(c)<0){v.push(c);caber(c)}})});D.querySelectorAll('.vista .tw table').forEach(function(m){mo.observe(m,{childList:true})})}
-addEventListener('resize',tablas);
+addEventListener('resize',function(){cabezas();tablas()});
 /* Vistas: una a la vez, con su título y su pregunta; la dirección la recuerda. Uso: App.vistas(pintar), al final del guion de la aplicación */
 function vistas(pintar){var M=[].slice.call(D.querySelectorAll('#menu a[data-v]')),v=M[0].dataset.v,q=function(x){return M.filter(function(a){return a.dataset.v===x})[0]},an='',tm;
 function nombres(){var a=q(v);$('vTit').textContent=a.getAttribute('data-n-'+l());$('vPreg').textContent=a.getAttribute('data-q-'+l())}
-function dibujar(){pintar(v);if([].some.call(D.querySelectorAll('#v-'+v+' .gr-w'),function(c){var b=c.querySelector('svg').viewBox.baseVal;return c.clientWidth&&b&&(Math.abs(b.height-c.clientHeight)>1||Math.abs(b.width-c.clientWidth)>1)}))pintar(v)}
+function dibujar(){cabezas();pintar(v);if([].some.call(D.querySelectorAll('#v-'+v+' .gr-w'),function(c){var b=c.querySelector('svg').viewBox.baseVal;return c.clientWidth&&b&&(Math.abs(b.height-c.clientHeight)>1||Math.abs(b.width-c.clientWidth)>1)}))pintar(v)}
 function poner(x,foco){if(!q(x))return;v=x;D.querySelectorAll('.vista').forEach(function(e){e.hidden=e.id!=='v-'+v});entrar(v);D.querySelectorAll('#menu a[data-v],#mMas a[data-v]').forEach(function(a){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 if(mas)mas.classList.toggle('act',!D.querySelector('#menu a.fijo[aria-current]'));nombres();dibujar();tablas();if(foco){try{history.replaceState(history.state,'','#vista-'+v)}catch(e){}scrollTo(0,0);$('vTit').focus({preventScroll:true})}}
 D.addEventListener('click',function(e){var a=e.target.closest('a[data-v]');if(a){e.preventDefault();cerrar(true);poner(a.dataset.v,true)}});
