@@ -1,0 +1,6 @@
+/// Compras: ve solo proveedores importados.
+role 'Productos importados'
+	modelPermission: read
+
+	tablePermission Proveedor = Proveedor[Origen] = "Importado"
+

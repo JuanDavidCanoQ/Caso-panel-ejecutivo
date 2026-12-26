@@ -1,0 +1,40 @@
+/// Proveedores.
+table Proveedor
+	lineageTag: bdabb650-72ec-5916-aa47-8beee53d32ee
+
+	column 'Proveedor id'
+		dataType: string
+		isHidden
+		lineageTag: 308d947c-f296-5401-b166-42cc69041c8a
+		summarizeBy: none
+		sourceColumn: Proveedor id
+
+	column Proveedor
+		dataType: string
+		lineageTag: 1c974726-f74b-510e-8129-061649be9ded
+		summarizeBy: none
+		sourceColumn: Proveedor
+
+	column Origen
+		dataType: string
+		lineageTag: 2a81134b-8e53-5518-a4b6-7b7909a6f47f
+		summarizeBy: none
+		sourceColumn: Origen
+
+	column 'Plazo acordado'
+		dataType: int64
+		formatString: 0
+		lineageTag: 45b7b9a0-881d-530a-a24c-8a5e046b84fe
+		summarizeBy: none
+		sourceColumn: Plazo acordado
+
+	partition Proveedor = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("proveedores.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"proveedor_id", type text}, {"proveedor", type text}, {"origen", type text}, {"plazo_dias", Int64.Type}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"proveedor_id", "Proveedor id"}, {"proveedor", "Proveedor"}, {"origen", "Origen"}, {"plazo_dias", "Plazo acordado"}})
+				in
+				    Nombres
+

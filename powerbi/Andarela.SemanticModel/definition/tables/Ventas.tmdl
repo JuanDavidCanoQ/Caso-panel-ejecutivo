@@ -1,0 +1,68 @@
+/// Venta mensual por producto y canal.
+table Ventas
+	lineageTag: b37bfbe6-bad7-5943-8110-26c8ff8d92c8
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 421e0860-b107-5cd6-a4d9-9b4d66fe8e94
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column 'Producto id'
+		dataType: string
+		isHidden
+		lineageTag: 4a9b0e51-dca8-5935-b0bf-1551a2fe37d0
+		summarizeBy: none
+		sourceColumn: Producto id
+
+	column 'Canal id'
+		dataType: string
+		isHidden
+		lineageTag: dadf254e-9f41-5ad6-905a-db63eebbc7cc
+		summarizeBy: none
+		sourceColumn: Canal id
+
+	column 'Unidades vendidas'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 41f064f3-e10c-5c0e-ae1e-5a0e33d545ca
+		summarizeBy: none
+		sourceColumn: Unidades vendidas
+
+	column 'Valor venta'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 97c657dd-dc8b-512c-a16e-c198ac0d8349
+		summarizeBy: none
+		sourceColumn: Valor venta
+
+	column 'Valor costo'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3b88ebc2-72b0-52e5-953f-76bfb401ae01
+		summarizeBy: none
+		sourceColumn: Valor costo
+
+	column 'Valor perdido'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a13bbab4-9214-5831-87d7-2a53bf8331c3
+		summarizeBy: none
+		sourceColumn: Valor perdido
+
+	partition Ventas = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("ventas.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"producto_id", type text}, {"canal_id", type text}, {"unidades", Int64.Type}, {"venta", Int64.Type}, {"costo", Int64.Type}, {"venta_perdida", Int64.Type}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"fecha", "Fecha"}, {"producto_id", "Producto id"}, {"canal_id", "Canal id"}, {"unidades", "Unidades vendidas"}, {"venta", "Valor venta"}, {"costo", "Valor costo"}, {"venta_perdida", "Valor perdido"}})
+				in
+				    Nombres
+

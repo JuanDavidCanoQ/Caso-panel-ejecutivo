@@ -1,0 +1,36 @@
+/// Canales de venta.
+table Canal
+	lineageTag: 533764a1-d4c8-5c4a-af03-f31c2b0631be
+
+	column 'Canal id'
+		dataType: string
+		isHidden
+		lineageTag: 5c7feb87-c871-5fe9-a89f-e0f812102c44
+		summarizeBy: none
+		sourceColumn: Canal id
+
+	column Canal
+		dataType: string
+		lineageTag: 2ed1e8b9-8e27-58e1-927f-034074218290
+		summarizeBy: none
+		sourceColumn: Canal
+		sortByColumn: Orden
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f61965a7-0caf-5f58-8876-657261e1b6f1
+		summarizeBy: none
+		sourceColumn: Orden
+
+	partition Canal = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("canales.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"canal_id", type text}, {"canal", type text}, {"orden", Int64.Type}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"canal_id", "Canal id"}, {"canal", "Canal"}, {"orden", "Orden"}})
+				in
+				    Nombres
+

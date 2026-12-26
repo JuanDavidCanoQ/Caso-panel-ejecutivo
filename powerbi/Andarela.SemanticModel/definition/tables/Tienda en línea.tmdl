@@ -1,0 +1,46 @@
+/// Visitas y pedidos de la tienda en línea.
+table 'Tienda en línea'
+	lineageTag: decce6f0-285d-556e-83a8-3bb7bd0a6c5e
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: f56440f8-1477-5928-972c-cac762d51cea
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column 'Visitas web'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c62e4620-c021-51b4-a0be-838259b80aae
+		summarizeBy: none
+		sourceColumn: Visitas web
+
+	column Pedidos
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c2747f55-37c1-5f20-a043-e6c8eb838834
+		summarizeBy: none
+		sourceColumn: Pedidos
+
+	column 'Visitas celular'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4d149644-6f76-5a47-b804-860535873b39
+		summarizeBy: none
+		sourceColumn: Visitas celular
+
+	partition 'Tienda en línea' = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("web.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"visitas", Int64.Type}, {"pedidos", Int64.Type}, {"visitas_celular", Int64.Type}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"fecha", "Fecha"}, {"visitas", "Visitas web"}, {"pedidos", "Pedidos"}, {"visitas_celular", "Visitas celular"}})
+				in
+				    Nombres
+

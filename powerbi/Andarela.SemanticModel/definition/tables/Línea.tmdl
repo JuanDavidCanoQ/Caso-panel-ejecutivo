@@ -1,0 +1,29 @@
+/// Líneas de producto. Une Ventas, por Producto, con Presupuesto.
+table 'Línea'
+	lineageTag: 876972de-5163-5282-a058-a236188faaf5
+
+	column 'Línea'
+		dataType: string
+		lineageTag: ec062a2c-2a2e-5662-baed-456fabb743a5
+		summarizeBy: none
+		sourceColumn: Línea
+		sortByColumn: Orden
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 50c1a2ed-b30c-5884-b571-4b2e4a918bc9
+		summarizeBy: none
+		sourceColumn: Orden
+
+	partition 'Línea' = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("lineas.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"linea_id", type text}, {"orden", Int64.Type}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"linea_id", "Línea"}, {"orden", "Orden"}})
+				in
+				    Nombres
+

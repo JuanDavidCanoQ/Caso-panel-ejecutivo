@@ -1,0 +1,6 @@
+/// Ve solo la tienda en línea.
+role 'Ventas en línea'
+	modelPermission: read
+
+	tablePermission Canal = Canal[Canal] = "Tienda en línea"
+

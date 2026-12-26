@@ -1,0 +1,30 @@
+/// Grupos de clientes. La medida Segmento decide en cuál cae cada uno.
+table Segmentos
+	lineageTag: 2e09ed1a-749d-5b4a-a5a8-86ec612fa4ed
+
+	column Grupo
+		dataType: string
+		lineageTag: 1db4e7bf-1b3c-52b6-bf26-b6ad91015840
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Grupo]
+		sortByColumn: Orden
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d2a65477-3e44-585a-ada2-16b34c280c4a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+	partition Segmentos = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Grupo", STRING,
+				    "Orden", INTEGER,
+				    { { "Nuevo", 1 }, { "Creciendo", 2 }, { "Bajando", 3 }, { "En riesgo", 4 }, { "Dejó de comprar", 5 } }
+				)
+

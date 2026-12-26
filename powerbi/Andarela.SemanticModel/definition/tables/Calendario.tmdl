@@ -1,0 +1,70 @@
+/// Un día por fila, de 2023 a 2026. Todas las tablas de hechos se filtran por aquí.
+table Calendario
+	lineageTag: 3081142a-d212-5ab8-b4fc-5926532f428d
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 5c56b7cb-e009-55a0-8b0b-984316113b28
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column 'Año'
+		dataType: int64
+		formatString: 0
+		lineageTag: baa87f9f-6c26-5bf6-9e10-d0ba42f3d442
+		summarizeBy: none
+		sourceColumn: Año
+
+	column Trimestre
+		dataType: string
+		lineageTag: e1a056c7-dc0b-5580-8269-d4a568ef5e40
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	column 'Mes número'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e6200d96-7254-53e9-b260-b4d316934320
+		summarizeBy: none
+		sourceColumn: Mes número
+
+	column Mes
+		dataType: string
+		lineageTag: 825f1f89-d3ba-5854-9880-f88c876d8e4e
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: 'Mes número'
+
+	column 'Mes inicio'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 073ff007-ea2a-5447-b308-513d16ecfd45
+		summarizeBy: none
+		sourceColumn: Mes inicio
+
+	/// Verdadero hasta el último mes con venta. Con esto un año en curso se compara solo contra los mismos meses.
+	column 'Con datos' = Calendario[Fecha] <= EOMONTH ( MAX ( Ventas[Fecha] ), 0 )
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 319f9407-d400-5800-a979-ca7a18ae35ab
+		summarizeBy: none
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				    Fechas = List.Dates(#date(2023, 1, 1), 1461, #duration(1, 0, 0, 0)),
+				    Tabla = Table.FromList(Fechas, Splitter.SplitByNothing(), type table [Fecha = date]),
+				    Año = Table.AddColumn(Tabla, "Año", each Date.Year([Fecha]), Int64.Type),
+				    Trimestre = Table.AddColumn(Año, "Trimestre", each "T" & Text.From(Date.QuarterOfYear([Fecha])), type text),
+				    Numero = Table.AddColumn(Trimestre, "Mes número", each Date.Month([Fecha]), Int64.Type),
+				    Mes = Table.AddColumn(Numero, "Mes", each {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"}{[Mes número] - 1}, type text),
+				    Inicio = Table.AddColumn(Mes, "Mes inicio", each Date.StartOfMonth([Fecha]), type date)
+				in
+				    Inicio
+

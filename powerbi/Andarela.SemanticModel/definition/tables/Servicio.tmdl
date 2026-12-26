@@ -1,0 +1,54 @@
+/// Casos de servicio al cliente.
+table Servicio
+	lineageTag: 6f1f9d4d-606c-5fa9-99ab-634212dfc362
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: ba63108b-4c8c-5f3a-9baf-ed5a17bdbd2b
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column 'Casos recibidos'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 367b9b49-a11b-5bda-93d0-e133eb1c5a19
+		summarizeBy: none
+		sourceColumn: Casos recibidos
+
+	column 'Casos por falta'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ee4932de-f4a0-582f-a9ab-ebe37c350ed7
+		summarizeBy: none
+		sourceColumn: Casos por falta
+
+	column 'Horas respuesta'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 06d3ff7f-b28d-5e1b-9e8f-d505d7b2eb22
+		summarizeBy: none
+		sourceColumn: Horas respuesta
+
+	column Nota
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: f94bb165-ec21-5474-9c75-5d7bb7b6d004
+		summarizeBy: none
+		sourceColumn: Nota
+
+	partition Servicio = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("servicio.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"casos", Int64.Type}, {"casos_por_falta", Int64.Type}, {"horas_respuesta", type number}, {"calificacion", type number}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"fecha", "Fecha"}, {"casos", "Casos recibidos"}, {"casos_por_falta", "Casos por falta"}, {"horas_respuesta", "Horas respuesta"}, {"calificacion", "Nota"}})
+				in
+				    Nombres
+

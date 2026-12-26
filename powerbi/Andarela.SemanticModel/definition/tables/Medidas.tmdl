@@ -1,0 +1,1672 @@
+/// Todas las medidas de los informes, en carpetas por tema.
+table Medidas
+	lineageTag: 50c07b2f-fd81-5d7c-85bd-840f708c02c5
+
+	/// Valor vendido, en pesos.
+	measure Venta =
+			SUM ( Ventas[Valor venta] )
+		displayFolder: 01 Ventas
+		lineageTag: 182cced4-d6e7-5ee4-ad00-078fd4d12dcc
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Unidades vendidas.
+	measure Unidades =
+			SUM ( Ventas[Unidades vendidas] )
+		displayFolder: 01 Ventas
+		lineageTag: 4655f906-b29c-5871-acbf-6163b3f80215
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Costo de lo vendido.
+	measure Costo =
+			SUM ( Ventas[Valor costo] )
+		displayFolder: 01 Ventas
+		lineageTag: d181200a-7f89-5fdd-86ff-d1aa379a567e
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta menos costo.
+	measure Utilidad =
+			[Venta] - [Costo]
+		displayFolder: 01 Ventas
+		lineageTag: 2ff105c3-a25f-5731-a8ec-2b22710e7466
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Utilidad sobre venta.
+	measure 'Margen %' =
+			DIVIDE ( [Utilidad], [Venta] )
+		displayFolder: 01 Ventas
+		lineageTag: 88015391-158e-5773-91bc-de17a48ae533
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta por unidad.
+	measure 'Precio promedio' =
+			DIVIDE ( [Venta], [Unidades] )
+		displayFolder: 01 Ventas
+		lineageTag: b89e8bf6-aa1d-55df-916e-d0b7f4dc7f1e
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Costo por unidad.
+	measure 'Costo promedio' =
+			DIVIDE ( [Costo], [Unidades] )
+		displayFolder: 01 Ventas
+		lineageTag: 243548ca-9411-54e4-8c43-d8b273e5ec35
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Productos con al menos una unidad vendida.
+	measure 'Productos vendidos' =
+			CALCULATE ( DISTINCTCOUNT ( Ventas[Producto id] ), Ventas[Unidades vendidas] > 0 )
+		displayFolder: 01 Ventas
+		lineageTag: cb81d47b-3f4f-55e8-8419-18f5f8c62480
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Peso de cada fila en el total de lo que se ve.
+	measure 'Participación %' =
+			DIVIDE (
+			    [Venta],
+			    CALCULATE ( [Venta], ALLSELECTED ( Producto ), ALLSELECTED ( 'Línea' ), ALLSELECTED ( Canal ) )
+			)
+		displayFolder: 01 Ventas
+		lineageTag: 4ccf0520-5083-58be-928d-6f781fed27b4
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Meses del periodo que ya tienen venta.
+	measure 'Meses con datos' =
+			CALCULATE ( DISTINCTCOUNT ( Calendario[Mes inicio] ), KEEPFILTERS ( Calendario[Con datos] = TRUE () ) )
+		displayFolder: 01 Ventas
+		lineageTag: f8a1bba1-e4e1-5179-a805-0145a4029d59
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta sobre los meses con datos.
+	measure 'Venta promedio por mes' =
+			DIVIDE ( [Venta], [Meses con datos] )
+		displayFolder: 01 Ventas
+		lineageTag: 264913d2-8767-5ecd-aa12-83aabfe58d1e
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Último mes cargado, sin importar los filtros.
+	measure 'Último mes con datos' =
+			CALCULATE ( MAX ( Ventas[Fecha] ), REMOVEFILTERS () )
+		displayFolder: 02 Comparación
+		lineageTag: 6e5ff401-db80-53ce-8e82-820c68df9998
+		formatString: mmm yyyy
+
+	/// Venta del año anterior en los mismos meses. Si el año va en noviembre, compara contra enero a noviembre.
+	measure 'Venta AA' =
+			CALCULATE (
+			    [Venta],
+			    CALCULATETABLE ( SAMEPERIODLASTYEAR ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () )
+			)
+		displayFolder: 02 Comparación
+		lineageTag: fd427bd3-3698-5940-aa47-6bfff394c2df
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Unidades del año anterior en los mismos meses.
+	measure 'Unidades AA' =
+			CALCULATE (
+			    [Unidades],
+			    CALCULATETABLE ( SAMEPERIODLASTYEAR ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () )
+			)
+		displayFolder: 02 Comparación
+		lineageTag: e161d981-3050-5069-b9d6-3f7692e7d1fc
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Utilidad del año anterior en los mismos meses.
+	measure 'Utilidad AA' =
+			CALCULATE (
+			    [Utilidad],
+			    CALCULATETABLE ( SAMEPERIODLASTYEAR ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () )
+			)
+		displayFolder: 02 Comparación
+		lineageTag: 0fd67b47-6e24-5bb8-b393-5edadaeae431
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Margen del año anterior en los mismos meses.
+	measure 'Margen AA %' =
+			DIVIDE ( [Utilidad AA], [Venta AA] )
+		displayFolder: 02 Comparación
+		lineageTag: 8d14abd8-8c3d-577b-b6e5-0e127a90f2b4
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Precio promedio del año anterior.
+	measure 'Precio AA' =
+			DIVIDE ( [Venta AA], [Unidades AA] )
+		displayFolder: 02 Comparación
+		lineageTag: f27099c4-3215-5a1c-83d6-16246066fbd6
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta menos venta del año anterior. Vacía si no hay año anterior.
+	measure 'Variación' =
+			IF ( NOT ISBLANK ( [Venta AA] ), [Venta] - [Venta AA] )
+		displayFolder: 02 Comparación
+		lineageTag: 2691a04f-9d24-53cc-a774-a756feac5c0a
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Crecimiento de la venta.
+	measure 'Variación %' =
+			DIVIDE ( [Variación], [Venta AA] )
+		displayFolder: 02 Comparación
+		lineageTag: 9d06d912-557b-58d1-b33a-a3887208cf52
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "+0.0 %;-0.0 %;0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Crecimiento de las unidades.
+	measure 'Variación unidades %' =
+			IF ( NOT ISBLANK ( [Unidades AA] ), DIVIDE ( [Unidades] - [Unidades AA], [Unidades AA] ) )
+		displayFolder: 02 Comparación
+		lineageTag: 71fe78d1-dbec-5b71-993c-eaf971740ebb
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "+0.0 %;-0.0 %;0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Cambio del precio promedio. Incluye el cambio de mezcla.
+	measure 'Variación precio %' =
+			IF ( NOT ISBLANK ( [Precio AA] ) && [Unidades] > 0, DIVIDE ( [Precio promedio] - [Precio AA], [Precio AA] ) )
+		displayFolder: 02 Comparación
+		lineageTag: eb62fa24-e3e3-5d30-8952-5b106461b40a
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "+0.0 %;-0.0 %;0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Puntos de margen que se ganan o se pierden.
+	measure 'Cambio de margen' =
+			IF ( NOT ISBLANK ( [Margen AA %] ), ( [Margen %] - [Margen AA %] ) * 100 )
+		displayFolder: 02 Comparación
+		lineageTag: 621d531a-8c71-5766-8af2-03258623e22e
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "+0.0;-0.0;0.0", "es-CO" ) & " puntos"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta desde enero hasta el último mes visible.
+	measure 'Venta acumulada' =
+			IF ( [Meses con datos] > 0, TOTALYTD ( [Venta], Calendario[Fecha] ) )
+		displayFolder: 02 Comparación
+		lineageTag: 8bbdaa70-adb9-51af-bc45-373aa2460e85
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta de los últimos doce meses con datos.
+	measure 'Venta 12 meses' =
+			VAR _fin = CALCULATE ( MAX ( Calendario[Fecha] ), KEEPFILTERS ( Calendario[Con datos] = TRUE () ) )
+			RETURN
+			    CALCULATE ( [Venta], DATESINPERIOD ( Calendario[Fecha], _fin, -12, MONTH ) )
+		displayFolder: 02 Comparación
+		lineageTag: 76f23e6a-d912-53e7-8ae1-f1c8f6c12d09
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Promedio móvil de tres meses, para ver la tendencia sin ruido.
+	measure 'Promedio 3 meses' =
+			VAR _fin = CALCULATE ( MAX ( Calendario[Fecha] ), KEEPFILTERS ( Calendario[Con datos] = TRUE () ) )
+			RETURN
+			    CALCULATE ( [Venta], DATESINPERIOD ( Calendario[Fecha], _fin, -3, MONTH ) ) / 3
+		displayFolder: 02 Comparación
+		lineageTag: c6fc6443-8d48-5040-a65e-a19772b7970a
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Presupuesto del periodo completo.
+	measure Presupuesto =
+			SUM ( Presupuesto[Valor presupuesto] )
+		displayFolder: 03 Presupuesto
+		lineageTag: c0a757f1-5dde-54d7-bb72-e8bb35eb44a9
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Presupuesto de los meses que ya tienen venta.
+	measure 'Presupuesto a la fecha' =
+			CALCULATE ( [Presupuesto], KEEPFILTERS ( Calendario[Con datos] = TRUE () ) )
+		displayFolder: 03 Presupuesto
+		lineageTag: bbba553b-afe0-53e6-acc6-e5257c1c3504
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta sobre presupuesto a la fecha. Vacío si se filtra por producto: el presupuesto llega hasta línea.
+	measure 'Cumplimiento %' =
+			IF ( NOT ISFILTERED ( Producto ), DIVIDE ( [Venta], [Presupuesto a la fecha] ) )
+		displayFolder: 03 Presupuesto
+		lineageTag: e0a2ebdf-d7dc-591e-88be-25df0ee3b6b7
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Lo que falta (negativo) o sobra (positivo) frente al presupuesto.
+	measure Brecha =
+			IF ( NOT ISBLANK ( [Cumplimiento %] ), [Venta] - [Presupuesto a la fecha] )
+		displayFolder: 03 Presupuesto
+		lineageTag: df3fd195-dc33-57ee-a474-6a0fa381c5f9
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Presupuesto de los meses sin datos.
+	measure 'Presupuesto por venir' =
+			[Presupuesto] - [Presupuesto a la fecha]
+		displayFolder: 03 Presupuesto
+		lineageTag: ce669f0e-c8b8-5a66-b59a-d8d65bbc5351
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta real más lo que falta del presupuesto, ajustado por el cumplimiento que se lleva.
+	measure 'Proyección de cierre' =
+			IF (
+			    NOT ISBLANK ( [Cumplimiento %] ),
+			    [Venta] + [Presupuesto por venir] * [Cumplimiento %]
+			)
+		displayFolder: 03 Presupuesto
+		lineageTag: 42139fdf-c8bf-5a01-8069-44b53aaa2a4b
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Lo que hay que vender en los meses que quedan para cumplir el año.
+	measure 'Falta para la meta' =
+			IF ( NOT ISBLANK ( [Cumplimiento %] ), MAX ( [Presupuesto] - [Venta], 0 ) )
+		displayFolder: 03 Presupuesto
+		lineageTag: 3266e970-6980-57a4-9c73-ff7f3ea2242b
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Lo que aporta el cambio de precio, producto por producto, en los que se vendieron los dos años.
+	measure 'Efecto precio' =
+			SUMX (
+			    VALUES ( Producto[Producto id] ),
+			    VAR _u = [Unidades]
+			    VAR _uAA = [Unidades AA]
+			    RETURN
+			        IF ( _u > 0 && _uAA > 0, _u * ( [Precio promedio] - [Precio AA] ) )
+			)
+		displayFolder: 04 Por qué cambió
+		lineageTag: 52440465-a63d-52f1-b0c2-6ddd2b7d31f6
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Lo que aporta vender más o menos unidades, al precio del año anterior.
+	measure 'Efecto volumen' =
+			SUMX (
+			    VALUES ( Producto[Producto id] ),
+			    VAR _u = [Unidades]
+			    VAR _uAA = [Unidades AA]
+			    RETURN
+			        IF ( _u > 0 && _uAA > 0, ( _u - _uAA ) * [Precio AA] )
+			)
+		displayFolder: 04 Por qué cambió
+		lineageTag: f8295b47-7d13-52b6-bce2-dbe161f37895
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta de productos que solo se vendieron en uno de los dos años.
+	measure 'Nuevos o retirados' =
+			IF (
+			    NOT ISBLANK ( [Venta AA] ),
+			    SUMX (
+			        VALUES ( Producto[Producto id] ),
+			        VAR _u = [Unidades]
+			        VAR _uAA = [Unidades AA]
+			        RETURN
+			            IF ( ( _u > 0 ) <> ( _uAA > 0 ), [Venta] - [Venta AA] )
+			    )
+			)
+		displayFolder: 04 Por qué cambió
+		lineageTag: 5ae41edd-479d-5e57-b92b-e6976969084c
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Debe dar cero: los tres efectos suman la variación.
+	measure 'Control de efectos' =
+			ROUND ( [Variación] - [Efecto precio] - [Efecto volumen] - [Nuevos o retirados], 0 )
+		displayFolder: 04 Por qué cambió
+		lineageTag: b9a47ffd-54c7-5b97-928d-59821dbf1da0
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Cambio de cada mes frente al mismo mes del año anterior.
+	measure 'Crecimiento del mes' =
+			IF ( HASONEVALUE ( Calendario[Mes inicio] ), [Variación %] )
+		displayFolder: 04 Señales
+		lineageTag: 34888486-7a5e-588e-8f09-da2f313feee4
+		formatString: +0 %;-0 %;0 %
+
+	/// Promedio de los crecimientos mensuales que se ven.
+	measure Centro =
+			VAR _t =
+			    CALCULATETABLE (
+			        FILTER (
+			            ADDCOLUMNS ( VALUES ( Calendario[Mes inicio] ), "@c", [Variación %] ),
+			            NOT ISBLANK ( [@c] )
+			        ),
+			        ALLSELECTED ( Calendario )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( [Variación %] ), AVERAGEX ( _t, [@c] ) )
+		displayFolder: 04 Señales
+		lineageTag: a0783a80-d83f-5fd7-b7d4-bee76b432060
+		formatString: +0 %;-0 %;0 %
+
+	/// Cuánto cambia el crecimiento de un mes al siguiente, en promedio. Es el rango móvil del gráfico de control.
+	measure 'Salto promedio' =
+			VAR _t =
+			    CALCULATETABLE (
+			        FILTER (
+			            ADDCOLUMNS ( VALUES ( Calendario[Mes inicio] ), "@c", [Variación %] ),
+			            NOT ISBLANK ( [@c] )
+			        ),
+			        ALLSELECTED ( Calendario )
+			    )
+			VAR _s =
+			    ADDCOLUMNS (
+			        _t,
+			        "@s",
+			            VAR _m = Calendario[Mes inicio]
+			            VAR _antes = FILTER ( _t, Calendario[Mes inicio] = EDATE ( _m, -1 ) )
+			            RETURN
+			                IF ( NOT ISEMPTY ( _antes ), ABS ( [@c] - MAXX ( _antes, [@c] ) ) )
+			    )
+			RETURN
+			    AVERAGEX ( _s, [@s] )
+		displayFolder: 04 Señales
+		lineageTag: dad24cf4-a854-58b7-a1f1-9c3a67dcd11f
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Centro más 2,66 veces el salto promedio, la constante de los gráficos de control XmR.
+	measure 'Límite superior' =
+			IF ( NOT ISBLANK ( [Variación %] ), [Centro] + 2.66 * [Salto promedio] )
+		displayFolder: 04 Señales
+		lineageTag: f7639469-3fb7-5c5b-bd88-92a910d6a6bc
+		formatString: +0 %;-0 %;0 %
+
+	/// Centro menos 2,66 veces el salto promedio.
+	measure 'Límite inferior' =
+			IF ( NOT ISBLANK ( [Variación %] ), [Centro] - 2.66 * [Salto promedio] )
+		displayFolder: 04 Señales
+		lineageTag: 318868c7-6580-5952-a157-b49def4d3749
+		formatString: +0 %;-0 %;0 %
+
+	/// El crecimiento del mes, solo si sale de los límites.
+	measure 'Señal' =
+			VAR _c = [Crecimiento del mes]
+			RETURN
+			    IF ( NOT ISBLANK ( _c ) && ( _c > [Límite superior] || _c < [Límite inferior] ), _c )
+		displayFolder: 04 Señales
+		lineageTag: b090da2e-ef7a-5673-86a0-4e2aa12015f4
+		formatString: +0 %;-0 %;0 %
+
+	/// Meses que salen de los límites.
+	measure 'Meses con señal' =
+			VAR _sup = [Centro] + 2.66 * [Salto promedio]
+			VAR _inf = [Centro] - 2.66 * [Salto promedio]
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( Calendario[Mes inicio] ),
+			            VAR _c = [Variación %] RETURN NOT ISBLANK ( _c ) && ( _c > _sup || _c < _inf )
+			        )
+			    ) + 0
+		displayFolder: 04 Señales
+		lineageTag: e42f26bb-dc37-58f5-9913-b9b65f12311d
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Meses que tienen un año anterior para comparar.
+	measure 'Meses comparados' =
+			COUNTROWS ( FILTER ( VALUES ( Calendario[Mes inicio] ), NOT ISBLANK ( [Variación %] ) ) )
+		displayFolder: 04 Señales
+		lineageTag: 4a911548-f9c0-588e-8fb5-6a723383b423
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Lugar del producto por venta, dentro de lo que se ve.
+	measure Puesto =
+			IF (
+			    HASONEVALUE ( Producto[Producto] ) && [Venta] > 0,
+			    RANKX ( ALLSELECTED ( Producto ), [Venta],, DESC )
+			)
+		displayFolder: 05 Surtido
+		lineageTag: dbd8cdea-767b-5c3d-acf2-d78d6489d265
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Peso de este producto y de todos los que venden más que él.
+	measure 'Participación acumulada %' =
+			VAR _v = [Venta]
+			VAR _t =
+			    ADDCOLUMNS ( ALLSELECTED ( Producto[Producto id], Producto[Producto] ), "@v", [Venta] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Producto[Producto] ) && _v > 0,
+			        DIVIDE ( SUMX ( FILTER ( _t, [@v] >= _v ), [@v] ), SUMX ( _t, [@v] ) )
+			    )
+		displayFolder: 05 Surtido
+		lineageTag: 3f2f255f-166d-58d6-9688-550beb682c35
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// A hasta el 80 % de la venta, B hasta el 95 % y C el resto. Se recalcula con cada filtro.
+	measure Clase =
+			VAR _a = [Participación acumulada %]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _a ),
+			        MAXX ( FILTER ( 'Clase ABC', _a > 'Clase ABC'[Desde] && _a <= 'Clase ABC'[Hasta] ), 'Clase ABC'[Clase ABC] )
+			    )
+		displayFolder: 05 Surtido
+		lineageTag: 24b44af2-e784-5588-8f7b-1cdcecfe9233
+
+	/// Cuántos productos hay en cada clase con los filtros actuales.
+	measure 'Productos en la clase' =
+			COUNTROWS ( FILTER ( VALUES ( Producto[Producto] ), [Clase] IN VALUES ( 'Clase ABC'[Clase ABC] ) ) )
+		displayFolder: 05 Surtido
+		lineageTag: a4331ac4-bdc5-50b2-8e49-379b28f26068
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta de los productos de cada clase.
+	measure 'Venta de la clase' =
+			SUMX ( FILTER ( VALUES ( Producto[Producto] ), [Clase] IN VALUES ( 'Clase ABC'[Clase ABC] ) ), [Venta] )
+		displayFolder: 05 Surtido
+		lineageTag: b081f72f-ea1e-5550-a195-e233ea4627de
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Unidades al cierre del último mes visible. No se suman entre meses.
+	measure 'Unidades en inventario' =
+			VAR _mes = MAX ( Inventario[Fecha] )
+			RETURN
+			    CALCULATE ( SUM ( Inventario[Unidades al cierre] ), Calendario[Fecha] = _mes )
+		displayFolder: 06 Inventario
+		lineageTag: 835ae81e-b258-55bc-94de-58d24e83909b
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Valor del inventario en el último mes visible. No se suma entre meses.
+	measure 'Inventario a costo' =
+			VAR _mes = MAX ( Inventario[Fecha] )
+			RETURN
+			    CALCULATE ( SUM ( Inventario[Valor a costo] ), Calendario[Fecha] = _mes )
+		displayFolder: 06 Inventario
+		lineageTag: 31df97ac-dfa5-5151-87ab-c5b2f6735d71
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Meses que alcanza el inventario al ritmo de los últimos tres.
+	measure 'Meses de cobertura' =
+			VAR _mes = MAX ( Inventario[Fecha] )
+			VAR _costo =
+			    CALCULATE ( [Costo], DATESINPERIOD ( Calendario[Fecha], EOMONTH ( _mes, 0 ), -3, MONTH ) )
+			RETURN
+			    DIVIDE ( [Inventario a costo], DIVIDE ( _costo, 3 ) )
+		displayFolder: 06 Inventario
+		lineageTag: e3a6c494-0e5e-5cc1-a32e-8fbbe8ce988c
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Suma de días sin producto.
+	measure 'Días sin inventario' =
+			SUM ( Inventario[Días sin] )
+		displayFolder: 06 Inventario
+		lineageTag: 38236aae-c8f0-5bf3-84a3-f304e90adfff
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Días sin producto sobre los días del periodo.
+	measure 'Días sin inventario %' =
+			DIVIDE (
+			    [Días sin inventario],
+			    SUMX ( Inventario, DAY ( EOMONTH ( Inventario[Fecha], 0 ) ) )
+			)
+		displayFolder: 06 Inventario
+		lineageTag: 054349e1-88de-5a10-bd80-2c7d3d9bfecd
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Días con producto sobre los días del periodo.
+	measure 'Disponibilidad %' =
+			IF ( NOT ISBLANK ( [Días sin inventario %] ), 1 - [Días sin inventario %] )
+		displayFolder: 06 Inventario
+		lineageTag: 3c07564a-c51f-50cb-aaee-2b3d8c879651
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Productos que estuvieron al menos un día sin inventario.
+	measure 'Productos con quiebre' =
+			COUNTROWS ( FILTER ( VALUES ( Inventario[Producto id] ), [Días sin inventario] > 0 ) )
+		displayFolder: 06 Inventario
+		lineageTag: 76bbcb13-3797-583f-9446-2c23b337a364
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Estimación de lo que no se vendió por falta de producto.
+	measure 'Venta perdida' =
+			SUM ( Ventas[Valor perdido] )
+		displayFolder: 06 Inventario
+		lineageTag: e1fc110c-2457-5dbf-9b6a-e63657d750de
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta perdida sobre lo que se habría vendido.
+	measure 'Venta perdida %' =
+			DIVIDE ( [Venta perdida], [Venta] + [Venta perdida] )
+		displayFolder: 06 Inventario
+		lineageTag: ac36ac1f-34ce-5c3c-b85e-7ec196462646
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Órdenes de compra pedidas en el periodo.
+	measure 'Órdenes' =
+			COUNTROWS ( Compras )
+		displayFolder: 07 Compras
+		lineageTag: e8bf4cfe-10aa-5641-b89f-d7c72ea921d1
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Valor de las órdenes pedidas en el periodo.
+	measure 'Valor comprado' =
+			SUMX ( Compras, Compras[Unidades pedidas] * Compras[Costo unitario] )
+		displayFolder: 07 Compras
+		lineageTag: bc97ec8b-5626-5e1e-bad4-ccd4167d1fc2
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Valor de lo que llegó en el periodo. Usa la relación inactiva con la fecha de llegada.
+	measure 'Valor recibido' =
+			CALCULATE ( [Valor comprado], USERELATIONSHIP ( Compras[Fecha llegada], Calendario[Fecha] ) )
+		displayFolder: 07 Compras
+		lineageTag: 126ef6bb-6b63-53d6-a28e-5637e50ad78c
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Órdenes que todavía no llegan.
+	measure 'Valor por llegar' =
+			CALCULATE ( [Valor comprado], KEEPFILTERS ( ISBLANK ( Compras[Fecha llegada] ) ) )
+		displayFolder: 07 Compras
+		lineageTag: 35426cb8-7184-5b7d-8ff4-52c49bcaf105
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Órdenes pedidas en el periodo que ya llegaron.
+	measure 'Órdenes recibidas' =
+			CALCULATE ( [Órdenes], KEEPFILTERS ( NOT ISBLANK ( Compras[Fecha llegada] ) ) )
+		displayFolder: 07 Compras
+		lineageTag: eb76246d-b7ca-5333-9999-5a947f4ea311
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Órdenes que llegaron en la fecha prometida o antes.
+	measure 'A tiempo %' =
+			DIVIDE (
+			    COUNTROWS (
+			        FILTER ( Compras, NOT ISBLANK ( Compras[Fecha llegada] ) && Compras[Fecha llegada] <= Compras[Fecha prometida] )
+			    ),
+			    [Órdenes recibidas]
+			)
+		displayFolder: 07 Compras
+		lineageTag: 81a64e5c-cab5-5502-ac6c-225642d91eba
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Días entre el pedido y la llegada, en promedio.
+	measure 'Días de entrega' =
+			AVERAGEX (
+			    FILTER ( Compras, NOT ISBLANK ( Compras[Fecha llegada] ) ),
+			    DATEDIFF ( Compras[Fecha pedido], Compras[Fecha llegada], DAY )
+			)
+		displayFolder: 07 Compras
+		lineageTag: a63960e4-593f-5efc-b6c1-04f9f3677a1f
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Retraso promedio de las órdenes que llegaron tarde.
+	measure 'Días de retraso' =
+			AVERAGEX (
+			    FILTER ( Compras, Compras[Fecha llegada] > Compras[Fecha prometida] ),
+			    DATEDIFF ( Compras[Fecha prometida], Compras[Fecha llegada], DAY )
+			)
+		displayFolder: 07 Compras
+		lineageTag: 71f98649-a64a-5d9a-b7ce-d1c7fc477726
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta de los clientes con nombre: distribuidores y empresas.
+	measure 'Venta a clientes' =
+			SUM ( 'Ventas por cliente'[Valor cliente] )
+		displayFolder: 08 Clientes
+		lineageTag: 99bf0e5c-9c46-5928-81f8-d17203744657
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Clientes con compra en el periodo.
+	measure 'Clientes activos' =
+			CALCULATE ( DISTINCTCOUNT ( 'Ventas por cliente'[Cliente id] ), 'Ventas por cliente'[Valor cliente] > 0 )
+		displayFolder: 08 Clientes
+		lineageTag: e88ddb40-ab8c-598a-a49d-c355c6a1e93f
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta promedio de los clientes activos.
+	measure 'Venta por cliente' =
+			DIVIDE ( [Venta a clientes], [Clientes activos] )
+		displayFolder: 08 Clientes
+		lineageTag: 32d4b5df-a7d3-5b24-a0e9-467a7d8983e4
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta a clientes del año anterior, en los mismos meses.
+	measure 'Venta a clientes AA' =
+			CALCULATE (
+			    [Venta a clientes],
+			    CALCULATETABLE ( SAMEPERIODLASTYEAR ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () )
+			)
+		displayFolder: 08 Clientes
+		lineageTag: e15eae2f-7322-5647-b3d2-5be8f3031367
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Crecimiento de la venta a clientes.
+	measure 'Variación clientes %' =
+			IF ( NOT ISBLANK ( [Venta a clientes AA] ), DIVIDE ( [Venta a clientes] - [Venta a clientes AA], [Venta a clientes AA] ) )
+		displayFolder: 08 Clientes
+		lineageTag: f2840931-a3a3-5839-85a0-619f500bab9b
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "+0.0 %;-0.0 %;0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Peso de los diez clientes más grandes.
+	measure 'Concentración 10 %' =
+			DIVIDE (
+			    SUMX ( TOPN ( 10, VALUES ( Cliente[Cliente] ), [Venta a clientes] ), [Venta a clientes] ),
+			    [Venta a clientes]
+			)
+		displayFolder: 08 Clientes
+		lineageTag: 84505d21-0428-5971-ad84-2e37ae8d6e3a
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Meses desde la última compra, contados desde el último mes visible.
+	measure 'Meses sin comprar' =
+			VAR _fin = CALCULATE ( MAX ( Calendario[Mes inicio] ), KEEPFILTERS ( Calendario[Con datos] = TRUE () ) )
+			VAR _ult =
+			    CALCULATE (
+			        MAX ( 'Ventas por cliente'[Fecha] ),
+			        'Ventas por cliente'[Valor cliente] > 0,
+			        Calendario[Fecha] <= _fin
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _ult ), DATEDIFF ( _ult, _fin, MONTH ) )
+		displayFolder: 08 Clientes
+		lineageTag: fb70d3a9-c7d2-59e1-b896-8153ebacc4ab
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Grupo del cliente según hace cuánto compra y si compra más o menos que el año anterior.
+	measure Segmento =
+			VAR _m = [Meses sin comprar]
+			VAR _v = [Venta a clientes]
+			VAR _a = [Venta a clientes AA]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _m ), BLANK (),
+			        _m > 6, "Dejó de comprar",
+			        _m >= 3, "En riesgo",
+			        ISBLANK ( _a ), "Nuevo",
+			        _v >= _a, "Creciendo",
+			        "Bajando"
+			    )
+		displayFolder: 08 Clientes
+		lineageTag: 9df5e976-7b20-52d4-9d04-e2c42b9737ac
+
+	/// Cuántos clientes hay en cada grupo.
+	measure 'Clientes en el segmento' =
+			COUNTROWS ( FILTER ( VALUES ( Cliente[Cliente] ), [Segmento] IN VALUES ( Segmentos[Grupo] ) ) )
+		displayFolder: 08 Clientes
+		lineageTag: b454c0ed-8dce-5fad-8a45-1150583da16f
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta de los clientes de cada grupo.
+	measure 'Venta del segmento' =
+			SUMX ( FILTER ( VALUES ( Cliente[Cliente] ), [Segmento] IN VALUES ( Segmentos[Grupo] ) ), [Venta a clientes] )
+		displayFolder: 08 Clientes
+		lineageTag: 7da60984-a17d-5760-bf8c-453785757092
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta de las tiendas propias.
+	measure 'Venta en tiendas' =
+			SUM ( 'Ventas por tienda'[Valor tienda] )
+		displayFolder: 09 Tiendas
+		lineageTag: f01cdba7-3903-5741-b96a-1661af10daac
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Número de compras (tiquetes).
+	measure 'Compras en tienda' =
+			SUM ( 'Ventas por tienda'[Tiquetes] )
+		displayFolder: 09 Tiendas
+		lineageTag: 362fb8da-c41d-50db-a13f-223d111b86e8
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta por tiquete.
+	measure 'Valor por compra' =
+			DIVIDE ( [Venta en tiendas], [Compras en tienda] )
+		displayFolder: 09 Tiendas
+		lineageTag: be2e5348-70b0-5bb4-943d-a2d15c454e73
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta de tiendas del año anterior, en los mismos meses.
+	measure 'Venta en tiendas AA' =
+			CALCULATE (
+			    [Venta en tiendas],
+			    CALCULATETABLE ( SAMEPERIODLASTYEAR ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () )
+			)
+		displayFolder: 09 Tiendas
+		lineageTag: 73d8e568-a0f3-5c15-950f-dc44b253a3ef
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Crecimiento de la venta en tiendas.
+	measure 'Variación tiendas %' =
+			IF ( NOT ISBLANK ( [Venta en tiendas AA] ), DIVIDE ( [Venta en tiendas] - [Venta en tiendas AA], [Venta en tiendas AA] ) )
+		displayFolder: 09 Tiendas
+		lineageTag: 160eda96-a146-5f7d-927a-161c7d292291
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "+0.0 %;-0.0 %;0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Visitas a la tienda en línea.
+	measure Visitas =
+			SUM ( 'Tienda en línea'[Visitas web] )
+		displayFolder: 10 Web y servicio
+		lineageTag: 360aac40-21dc-5d80-a421-55f7d85a714f
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Pedidos de la tienda en línea.
+	measure 'Pedidos web' =
+			SUM ( 'Tienda en línea'[Pedidos] )
+		displayFolder: 10 Web y servicio
+		lineageTag: 5a76bea8-ac80-5dfe-956e-b1ce37fc49e7
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Pedidos por cada visita.
+	measure 'Conversión %' =
+			DIVIDE ( [Pedidos web], [Visitas] )
+		displayFolder: 10 Web y servicio
+		lineageTag: 3d304536-44a3-560a-a358-a16613b180bc
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.00 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Peso del celular en las visitas.
+	measure 'Visitas desde celular %' =
+			DIVIDE ( SUM ( 'Tienda en línea'[Visitas celular] ), [Visitas] )
+		displayFolder: 10 Web y servicio
+		lineageTag: cc12ef7f-98f9-5a33-b730-daa30b697ade
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Casos de servicio al cliente.
+	measure Casos =
+			SUM ( Servicio[Casos recibidos] )
+		displayFolder: 10 Web y servicio
+		lineageTag: d400c1ce-bbe7-5326-9950-b2bd578c010c
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Casos que nacen de un quiebre de inventario.
+	measure 'Casos por falta de producto %' =
+			DIVIDE ( SUM ( Servicio[Casos por falta] ), [Casos] )
+		displayFolder: 10 Web y servicio
+		lineageTag: 8291ea5b-22ce-5b3c-aa9d-01d142423033
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Promedio ponderado por número de casos.
+	measure 'Horas a la primera respuesta' =
+			DIVIDE ( SUMX ( Servicio, Servicio[Casos recibidos] * Servicio[Horas respuesta] ), [Casos] )
+		displayFolder: 10 Web y servicio
+		lineageTag: 935814e6-ef8e-5a9a-b779-5eb0ff3cf80e
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Calificación promedio de 1 a 5, ponderada por casos.
+	measure 'Calificación' =
+			DIVIDE ( SUMX ( Servicio, Servicio[Casos recibidos] * Servicio[Nota] ), [Casos] )
+		displayFolder: 10 Web y servicio
+		lineageTag: 79b084cd-b247-54bb-a068-ece48cd4f894
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.00", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Gastos de operación. Vacío si se filtra por producto, línea o canal: el gasto no llega a ese detalle.
+	measure Gastos =
+			IF (
+			    NOT ISCROSSFILTERED ( Producto ) && NOT ISCROSSFILTERED ( Canal ),
+			    SUM ( Gastos[Valor gasto] )
+			)
+		displayFolder: 11 Resultado
+		lineageTag: 2862a15f-3fd6-54c4-abaf-5c365acb07f2
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Gastos del año anterior en los mismos meses.
+	measure 'Gastos AA' =
+			CALCULATE (
+			    [Gastos],
+			    CALCULATETABLE ( SAMEPERIODLASTYEAR ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () )
+			)
+		displayFolder: 11 Resultado
+		lineageTag: b951682f-ae9c-5bda-b5b9-24be8e6e54a6
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Crecimiento del gasto.
+	measure 'Variación gastos %' =
+			IF ( NOT ISBLANK ( [Gastos AA] ), DIVIDE ( [Gastos] - [Gastos AA], [Gastos AA] ) )
+		displayFolder: 11 Resultado
+		lineageTag: 549c1493-7838-5ae3-b846-f44e68645e1d
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "+0.0 %;-0.0 %;0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Gasto por cada peso vendido.
+	measure 'Gasto sobre venta %' =
+			DIVIDE ( [Gastos], [Venta] )
+		displayFolder: 11 Resultado
+		lineageTag: fe3cb242-898e-5dd3-ac53-94e14011d1cb
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Utilidad menos gastos.
+	measure 'Utilidad operativa' =
+			IF ( NOT ISBLANK ( [Gastos] ), [Utilidad] - [Gastos] )
+		displayFolder: 11 Resultado
+		lineageTag: fe446fc2-a85c-519c-84ca-7adda16aafc8
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Utilidad operativa sobre venta.
+	measure 'Margen operativo %' =
+			DIVIDE ( [Utilidad operativa], [Venta] )
+		displayFolder: 11 Resultado
+		lineageTag: 348c8b2a-5b43-5120-9bc8-7e88d75c59f0
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta con la que la utilidad cubre el gasto, con el margen actual.
+	measure 'Venta de equilibrio' =
+			DIVIDE ( [Gastos], [Margen %] )
+		displayFolder: 11 Resultado
+		lineageTag: 488546bf-36d0-5f9f-9355-2de338b2b6c1
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Llena el estado de resultados: una fila por concepto, con el signo que le toca.
+	measure 'Valor de la línea' =
+			SWITCH (
+			    SELECTEDVALUE ( Resultado[Orden] ),
+			    1, [Venta],
+			    2, - [Costo],
+			    3, [Utilidad],
+			    4, - [Gastos],
+			    5, [Utilidad operativa]
+			)
+		displayFolder: 11 Resultado
+		lineageTag: 858c574b-3a7a-58ff-8096-33083eee2930
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// El estado de resultados del año anterior, en los mismos meses.
+	measure 'Valor de la línea AA' =
+			CALCULATE (
+			    [Valor de la línea],
+			    CALCULATETABLE ( SAMEPERIODLASTYEAR ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () )
+			)
+		displayFolder: 11 Resultado
+		lineageTag: 271ee34d-bf3e-58e1-95ec-74c726471ac7
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Cada concepto como parte de la venta.
+	measure 'Peso sobre la venta %' =
+			DIVIDE ( [Valor de la línea], [Venta] )
+		displayFolder: 11 Resultado
+		lineageTag: 2777f3b5-af99-570b-9398-5d831eeefdcc
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Cambio de cada concepto frente al año anterior.
+	measure 'Cambio de la línea %' =
+			IF (
+			    NOT ISBLANK ( [Valor de la línea AA] ),
+			    DIVIDE ( [Valor de la línea] - [Valor de la línea AA], ABS ( [Valor de la línea AA] ) )
+			)
+		displayFolder: 11 Resultado
+		lineageTag: 881321ea-4ed7-5fd4-a67c-0d94d59eb435
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "+0.0 %;-0.0 %;0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Cambio de precio que se quiere probar.
+	measure 'Precio elegido' =
+			SELECTEDVALUE ( 'Cambio de precio'[Cambio de precio], 0 )
+		displayFolder: 12 Escenario
+		lineageTag: 169ec718-4201-5de9-ad90-a20148ff5321
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "+0.0 %;-0.0 %;0.0 %", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Cuánto cae el volumen por cada 1 % que sube el precio. Es un supuesto, no una medición.
+	measure 'Sensibilidad elegida' =
+			SELECTEDVALUE ( Sensibilidad[Sensibilidad], 1.2 )
+		displayFolder: 12 Escenario
+		lineageTag: bda1020f-704c-52c0-b8f6-9ede9ca20dd6
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "0.0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Unidades si el precio cambia, con la sensibilidad elegida.
+	measure 'Unidades simuladas' =
+			[Unidades] * POWER ( 1 + [Precio elegido], - [Sensibilidad elegida] )
+		displayFolder: 12 Escenario
+		lineageTag: 5b2adfd6-e531-5877-9ac0-c59311768c80
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v, "#,0", "es-CO" )
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta con el precio y las unidades del escenario.
+	measure 'Venta simulada' =
+			[Unidades simuladas] * [Precio promedio] * ( 1 + [Precio elegido] )
+		displayFolder: 12 Escenario
+		lineageTag: 6cd93fbf-9356-55a9-8592-0af4a525f0bc
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta simulada menos el costo de las unidades simuladas.
+	measure 'Utilidad simulada' =
+			[Venta simulada] - [Unidades simuladas] * [Costo promedio]
+		displayFolder: 12 Escenario
+		lineageTag: 3a014362-472d-5e29-8708-fef4908c42b2
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Lo que se gana o se pierde frente a no cambiar el precio.
+	measure 'Cambio de utilidad' =
+			[Utilidad simulada] - [Utilidad]
+		displayFolder: 12 Escenario
+		lineageTag: de3a6dc9-0d43-5d82-b93a-796a6dbd4f39
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Venta para cada cambio de precio del gráfico, sin mover el valor elegido.
+	measure 'Venta por escenario' =
+			SUMX (
+			    'Curva de precio',
+			    [Unidades] * POWER ( 1 + 'Curva de precio'[Cambio], - [Sensibilidad elegida] ) * [Precio promedio] * ( 1 + 'Curva de precio'[Cambio] )
+			)
+		displayFolder: 12 Escenario
+		lineageTag: d2161b5b-f133-5970-b37d-051836af03e4
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Utilidad para cada cambio de precio del gráfico.
+	measure 'Utilidad por escenario' =
+			SUMX (
+			    'Curva de precio',
+			    [Unidades] * POWER ( 1 + 'Curva de precio'[Cambio], - [Sensibilidad elegida] )
+			        * ( [Precio promedio] * ( 1 + 'Curva de precio'[Cambio] ) - [Costo promedio] )
+			)
+		displayFolder: 12 Escenario
+		lineageTag: 8266897d-ead1-55c4-a7e6-9cc963fc387c
+
+		formatStringDefinition =
+				VAR _v = SELECTEDMEASURE ()
+				VAR _t = FORMAT ( _v / 1000000, IF ( ABS ( _v ) < 9950000, "0.0", "#,0" ), "es-CO" ) & " M"
+				RETURN
+				    """" & _t & """;""" & _t & """;""" & _t & """"
+
+	/// Frase principal de la página. Cambia con los datos y los filtros.
+	measure 'Titular resumen' =
+			VAR _v = [Variación %]
+			VAR _c = [Cumplimiento %]
+			VAR _a =
+			    IF (
+			        ISBLANK ( _v ),
+			        "No hay año anterior para comparar",
+			        "La venta " & IF ( _v >= 0, "crece ", "baja " ) & FORMAT ( ABS ( _v ), "0.0 %", "es-CO" ) & " frente al año anterior"
+			    )
+			RETURN
+			    _a
+			        & SWITCH (
+			            TRUE (),
+			            ISBLANK ( _c ), ".",
+			            _c >= 1, " y supera el presupuesto.",
+			            " y llega a " & FORMAT ( _c, "0.0 %", "es-CO" ) & " del presupuesto."
+			        )
+		displayFolder: 13 Textos
+		lineageTag: e87df4df-a3ba-52c9-bcc7-21f30b793981
+
+	/// Dice cuál de los tres efectos pesa más.
+	measure 'Titular causa' =
+			VAR _t =
+			    {
+			        ( "el volumen", [Efecto volumen] ),
+			        ( "el precio", [Efecto precio] ),
+			        ( "los productos nuevos o retirados", [Nuevos o retirados] )
+			    }
+			VAR _m = TOPN ( 1, _t, ABS ( [Value2] ), DESC )
+			RETURN
+			    IF (
+			        ISBLANK ( [Variación] ),
+			        "No hay año anterior para comparar.",
+			        "Lo que más explica el cambio es " & MAXX ( _m, [Value1] ) & ": " & FORMAT ( MAXX ( _m, [Value2] ) / 1000000, "+#,0;-#,0", "es-CO" ) & " millones."
+			    )
+		displayFolder: 13 Textos
+		lineageTag: 6eca623e-8f1c-5e65-871b-077d32688f4c
+
+	/// Nombra el canal con menor cumplimiento.
+	measure 'Titular canales' =
+			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( Canal[Canal] ), "@c", [Cumplimiento %] ), NOT ISBLANK ( [@c] ) )
+			VAR _p = TOPN ( 1, _t, [@c], ASC )
+			RETURN
+			    IF (
+			        ISEMPTY ( _t ),
+			        "Este periodo no tiene presupuesto.",
+			        MAXX ( _p, Canal[Canal] ) & " es el canal con menor cumplimiento: " & FORMAT ( MAXX ( _p, [@c] ), "0.0 %", "es-CO" ) & "."
+			    )
+		displayFolder: 13 Textos
+		lineageTag: a1c45f73-4b07-5763-be09-0baebcdeda76
+
+	/// Separa los meses normales de los que se salen.
+	measure 'Titular señales' =
+			VAR _n = [Meses con señal]
+			RETURN
+			    SWITCH (
+			        _n,
+			        0, "Ningún mes se sale de lo normal: los cambios son ruido, no una tendencia nueva.",
+			        1, "Un mes de " & [Meses comparados] & " se sale de lo normal. Los demás cambios son ruido.",
+			        _n & " meses de " & [Meses comparados] & " se salen de lo normal. Los demás cambios son ruido."
+			    )
+		displayFolder: 13 Textos
+		lineageTag: 744e6c11-71c6-53c7-b83c-8900a48f2bc7
+
+	/// Cuántos productos hacen el 80 % de la venta.
+	measure 'Titular surtido' =
+			VAR _a = CALCULATE ( [Productos en la clase], 'Clase ABC'[Clase ABC] = "A" )
+			RETURN
+			    FORMAT ( _a, "0", "es-CO" ) & " de " & FORMAT ( [Productos vendidos], "0", "es-CO" ) & " productos hacen el 80 % de la venta."
+		displayFolder: 13 Textos
+		lineageTag: 0e3a6ba6-6f89-5055-ba11-3fa637bc5620
+
+	/// Resume precio, unidades y margen.
+	measure 'Titular precios' =
+			IF (
+			    ISBLANK ( [Variación precio %] ),
+			    "No hay año anterior para comparar.",
+			    "El precio promedio " & IF ( [Variación precio %] >= 0, "sube ", "baja " ) & FORMAT ( ABS ( [Variación precio %] ), "0.0 %", "es-CO" ) & " y las unidades " & IF ( [Variación unidades %] >= 0, "crecen ", "caen " ) & FORMAT ( ABS ( [Variación unidades %] ), "0.0 %", "es-CO" ) & "."
+			)
+		displayFolder: 13 Textos
+		lineageTag: cc29542b-b0a1-5e81-92ac-a9ade12b538f
+
+	/// Cuántos productos tuvieron quiebres y cuál tuvo más días.
+	measure 'Titular inventario' =
+			VAR _p = TOPN ( 1, VALUES ( Producto[Producto] ), [Días sin inventario], DESC, Producto[Producto], ASC )
+			RETURN
+			    IF (
+			        [Días sin inventario] = 0,
+			        "Ningún producto se quedó sin inventario.",
+			        FORMAT ( [Productos con quiebre], "#,0", "es-CO" ) & " productos se agotaron algún día. El más afectado: " & MAXX ( _p, Producto[Producto] ) & "."
+			    )
+		displayFolder: 13 Textos
+		lineageTag: 83ee2bd6-d0f7-5c6d-aac0-c4b683b9f271
+
+	/// Puntualidad general y proveedor con más retraso.
+	measure 'Titular proveedores' =
+			VAR _p = TOPN ( 1, FILTER ( VALUES ( Proveedor[Proveedor] ), [Órdenes recibidas] >= 10 ), [A tiempo %], ASC )
+			RETURN
+			    FORMAT ( [A tiempo %], "0.0 %", "es-CO" ) & " de las órdenes llega a tiempo. El proveedor menos puntual es " & MAXX ( _p, Proveedor[Proveedor] ) & "."
+		displayFolder: 13 Textos
+		lineageTag: 7b029571-413d-573a-bdaf-3c922f0e27b7
+
+	/// Concentración y clientes que hay que recuperar.
+	measure 'Titular clientes' =
+			VAR _r = CALCULATE ( [Clientes en el segmento], Segmentos[Grupo] IN { "En riesgo", "Dejó de comprar" } ) + 0
+			RETURN
+			    "Diez clientes hacen " & FORMAT ( [Concentración 10 %], "0.0 %", "es-CO" ) & " de la venta. " & _r & IF ( _r = 1, " cliente lleva", " clientes llevan" ) & " tres meses o más sin comprar."
+		displayFolder: 13 Textos
+		lineageTag: a1a49a59-e5d8-50b2-baf3-7d42f879c3d0
+
+	/// Tienda que más crece.
+	measure 'Titular tiendas' =
+			VAR _p = TOPN ( 1, VALUES ( Tienda[Tienda] ), [Variación tiendas %], DESC )
+			RETURN
+			    IF (
+			        ISBLANK ( [Variación tiendas %] ),
+			        "No hay año anterior para comparar.",
+			        MAXX ( _p, Tienda[Tienda] ) & " es la que más crece: " & FORMAT ( MAXX ( _p, [Variación tiendas %] ), "+0.0 %;-0.0 %", "es-CO" ) & "."
+			    )
+		displayFolder: 13 Textos
+		lineageTag: 6b91f270-b3b5-5a30-b37e-cf8dfbb46eb7
+
+	/// Conversión en línea y su mejor mes.
+	measure 'Titular web' =
+			VAR _p = TOPN ( 1, VALUES ( Calendario[Mes] ), [Conversión %], DESC )
+			RETURN
+			    IF (
+			        ISBLANK ( [Conversión %] ),
+			        "No hay visitas en este periodo.",
+			        FORMAT ( [Conversión %], "0.00 %", "es-CO" ) & " de las visitas termina en pedido. El mejor mes fue " & FORMAT ( DATE ( 2026, MAXX ( _p, CALCULATE ( MAX ( Calendario[Mes número] ) ) ), 1 ), "mmmm", "es-CO" ) & ", con " & FORMAT ( MAXX ( _p, [Conversión %] ), "0.00 %", "es-CO" ) & "."
+			    )
+		displayFolder: 13 Textos
+		lineageTag: 726cdfe6-be23-5f8a-8843-0178eb9a5f6f
+
+	/// Qué queda después de gastos.
+	measure 'Titular resultado' =
+			"De cada 100 pesos vendidos quedan " & FORMAT ( [Margen operativo %] * 100, "0.0", "es-CO" ) & " después de costos y gastos."
+		displayFolder: 13 Textos
+		lineageTag: a6957242-a85f-5d1c-a0f7-b6f434d42c53
+
+	/// Resultado del escenario de precio.
+	measure 'Titular escenario' =
+			VAR _p = [Precio elegido]
+			VAR _d = [Cambio de utilidad]
+			RETURN
+			    IF (
+			        _p = 0,
+			        "Mueve el precio para ver qué pasa con la venta y la utilidad.",
+			        "Con " & FORMAT ( _p, "+0 %;-0 %", "es-CO" ) & " de precio, la utilidad " & IF ( _d >= 0, "sube ", "baja " ) & FORMAT ( ABS ( _d ) / 1000000, "#,0", "es-CO" ) & " millones, si la sensibilidad es la elegida."
+			    )
+		displayFolder: 13 Textos
+		lineageTag: 5d43bd89-0840-502e-90ed-b3a1d13e7334
+
+	/// Verde si cumple, amarillo si está a menos de 5 puntos y rojo si falta más.
+	measure 'Color cumplimiento' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [Cumplimiento %] ), "#7C8AA3",
+			    [Cumplimiento %] >= 1, "#34D399",
+			    [Cumplimiento %] >= 0.95, "#F0C05A",
+			    "#F17161"
+			)
+		displayFolder: 14 Formato
+		lineageTag: c5846846-6f67-5718-8225-20813fc7d89a
+
+	/// Verde si crece y rojo si baja.
+	measure 'Color variación' =
+			IF ( [Variación %] >= 0, "#34D399", "#F17161" )
+		displayFolder: 14 Formato
+		lineageTag: 8c0a9bbf-8cad-58c8-afff-409cea966be3
+
+	/// Barra dibujada en SVG dentro de la tabla, con tope de 130 % y marca de meta en 100 %.
+	measure 'Barra cumplimiento' =
+			VAR _c = [Cumplimiento %]
+			VAR _w = INT ( DIVIDE ( MAX ( MIN ( _c, 1.3 ), 0 ), 1.3 ) * 120 )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _c ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='12'>"
+			            & "<rect y='2' width='120' height='8' rx='4' fill='%2325324A'/>"
+			            & "<rect y='2' width='" & _w & "' height='8' rx='4' fill='%23" & RIGHT ( [Color cumplimiento], 6 ) & "'/>"
+			            & "<rect x='92' width='2' height='12' fill='%23E8EDF7'/></svg>"
+			    )
+		displayFolder: 14 Formato
+		lineageTag: a62cb1cd-bb10-50bd-81c8-e092b3f10d0f
+		dataCategory: ImageUrl
+
+	/// Cambio de precio para el eje del gráfico de dispersión.
+	measure 'Eje precio' =
+			[Variación precio %]
+		displayFolder: 14 Formato
+		lineageTag: 2efe0367-e0e4-55e3-b12a-3927ad709b22
+		isHidden
+		formatString: +0 %;-0 %;0 %
+
+	/// Cambio de unidades para el eje del gráfico de dispersión.
+	measure 'Eje unidades' =
+			[Variación unidades %]
+		displayFolder: 14 Formato
+		lineageTag: bebe62f8-d026-504c-b0d4-6e358208a4af
+		isHidden
+		formatString: +0 %;-0 %;0 %
+
+	/// Minigráfico en SVG con la venta de los últimos doce meses de cada fila.
+	measure Tendencia =
+			VAR _fin = CALCULATE ( MAX ( Calendario[Mes inicio] ), KEEPFILTERS ( Calendario[Con datos] = TRUE () ) )
+			VAR _t =
+			    ADDCOLUMNS (
+			        CALCULATETABLE (
+			            VALUES ( Calendario[Mes inicio] ),
+			            REMOVEFILTERS ( Calendario ),
+			            Calendario[Mes inicio] > EDATE ( _fin, -12 ) && Calendario[Mes inicio] <= _fin
+			        ),
+			        "@v", CALCULATE ( [Venta], ALLEXCEPT ( Calendario, Calendario[Mes inicio] ) ) + 0
+			    )
+			VAR _max = MAXX ( _t, [@v] )
+			VAR _puntos =
+			    CONCATENATEX (
+			        _t,
+			        ( 11 - DATEDIFF ( Calendario[Mes inicio], _fin, MONTH ) ) * 10 + 3 & "," & INT ( 21 - DIVIDE ( [@v], _max ) * 18 ),
+			        " ",
+			        Calendario[Mes inicio], ASC
+			    )
+			RETURN
+			    IF (
+			        _max > 0,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='116' height='24'><polyline fill='none' stroke='%238FA8FF' stroke-width='2' stroke-linejoin='round' points='" & _puntos & "'/></svg>"
+			    )
+		displayFolder: 14 Formato
+		lineageTag: e4a3d45c-1fd6-565f-9f17-da25187acee8
+		dataCategory: ImageUrl
+
+	column Nota
+		dataType: string
+		isHidden
+		lineageTag: 7326655f-6581-5496-9185-18763f92a75b
+		summarizeBy: none
+		sourceColumn: Nota
+
+	partition Medidas = m
+		mode: import
+		source =
+				#table(type table [Nota = text], {{"Tabla solo para agrupar medidas"}})
+

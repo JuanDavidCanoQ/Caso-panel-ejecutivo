@@ -1,0 +1,74 @@
+/// Órdenes de compra, con fecha de pedido, fecha prometida y fecha de llegada.
+table Compras
+	lineageTag: 65639818-34b9-5465-a9a7-c11bea142815
+
+	column Orden
+		dataType: string
+		lineageTag: 2ed0f28a-0e25-5abb-b303-e2464024ff34
+		summarizeBy: none
+		sourceColumn: Orden
+
+	column 'Producto id'
+		dataType: string
+		isHidden
+		lineageTag: a105bf22-4007-5e1f-8ef8-27af0e8b7c07
+		summarizeBy: none
+		sourceColumn: Producto id
+
+	column 'Proveedor id'
+		dataType: string
+		isHidden
+		lineageTag: c7be9eff-a65f-5861-8b4c-3c7566c6ead9
+		summarizeBy: none
+		sourceColumn: Proveedor id
+
+	column 'Fecha pedido'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 59c9c10a-0f63-5bcd-a56f-8744afa7aef3
+		summarizeBy: none
+		sourceColumn: Fecha pedido
+
+	column 'Fecha prometida'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 33f1a8fa-741a-5122-8cc1-57c6ebd43bbc
+		summarizeBy: none
+		sourceColumn: Fecha prometida
+
+	column 'Fecha llegada'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: afae578d-c60d-52a9-819c-b4b64853eba7
+		summarizeBy: none
+		sourceColumn: Fecha llegada
+
+	column 'Unidades pedidas'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ad3c0b15-1b46-54c0-b931-95ccdfe09886
+		summarizeBy: none
+		sourceColumn: Unidades pedidas
+
+	column 'Costo unitario'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0a4b372c-31b3-508e-acbb-4602ebf8f76e
+		summarizeBy: none
+		sourceColumn: Costo unitario
+
+	partition Compras = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("compras.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"orden", type text}, {"producto_id", type text}, {"proveedor_id", type text}, {"fecha_pedido", type date}, {"fecha_prometida", type date}, {"fecha_llegada", type date}, {"unidades", Int64.Type}, {"costo_unitario", Int64.Type}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"orden", "Orden"}, {"producto_id", "Producto id"}, {"proveedor_id", "Proveedor id"}, {"fecha_pedido", "Fecha pedido"}, {"fecha_prometida", "Fecha prometida"}, {"fecha_llegada", "Fecha llegada"}, {"unidades", "Unidades pedidas"}, {"costo_unitario", "Costo unitario"}})
+				in
+				    Nombres
+

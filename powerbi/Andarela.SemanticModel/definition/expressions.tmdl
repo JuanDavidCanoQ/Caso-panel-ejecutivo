@@ -1,0 +1,14 @@
+/// Dónde están los CSV: una dirección web o una carpeta local terminada en \
+expression Carpeta = "https://raw.githubusercontent.com/JuanDavidCanoQ/Caso-panel-ejecutivo/main/powerbi/datos/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: cc9b09db-b961-5ee7-97af-2a08406f6b1b
+
+/// Abre un CSV de la carpeta y usa la primera fila como encabezado.
+expression LeerCsv =
+		(archivo as text) as table =>
+		let
+		    Contenido = if Text.StartsWith(Carpeta, "http") then Web.Contents(Carpeta, [RelativePath = archivo]) else File.Contents(Carpeta & archivo),
+		    Tabla = Csv.Document(Contenido, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv])
+		in
+		    Table.PromoteHeaders(Tabla, [PromoteAllScalars = true])
+	lineageTag: 93f16200-5b13-5ad0-b8ff-ef9d1781dd78
+

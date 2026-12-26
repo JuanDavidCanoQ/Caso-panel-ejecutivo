@@ -1,0 +1,45 @@
+/// Venta y número de compras por tienda propia.
+table 'Ventas por tienda'
+	lineageTag: ac276b73-5d82-5056-a07d-e9ca9a23e899
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 66d088c7-9b78-581f-95fa-e82e752c012b
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column 'Tienda id'
+		dataType: string
+		isHidden
+		lineageTag: e21b1175-65ff-5807-99bc-296100b5a1f2
+		summarizeBy: none
+		sourceColumn: Tienda id
+
+	column 'Valor tienda'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cf92da0e-ea40-5a7d-a852-48f32211a3a2
+		summarizeBy: none
+		sourceColumn: Valor tienda
+
+	column Tiquetes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 49e0181a-045b-598e-9b82-362a72be6b91
+		summarizeBy: none
+		sourceColumn: Tiquetes
+
+	partition 'Ventas por tienda' = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("ventas_tienda.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"tienda", type text}, {"venta", Int64.Type}, {"compras", Int64.Type}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"fecha", "Fecha"}, {"tienda", "Tienda id"}, {"venta", "Valor tienda"}, {"compras", "Tiquetes"}})
+				in
+				    Nombres
+

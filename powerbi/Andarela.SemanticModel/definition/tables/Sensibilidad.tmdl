@@ -1,0 +1,17 @@
+/// Supuesto: cuánto cae el volumen por cada 1 % que sube el precio.
+table Sensibilidad
+	lineageTag: 171acf6e-a6a2-5cd8-9803-f98e6b585cfe
+
+	column Sensibilidad
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2cd51692-d296-5d33-aed4-c030e56ba287
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sensibilidad]
+
+	partition Sensibilidad = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( GENERATESERIES ( 2, 30, 1 ), "Sensibilidad", DIVIDE ( [Value], 10 ) )
+

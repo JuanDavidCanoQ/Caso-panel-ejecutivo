@@ -1,0 +1,85 @@
+/// Ocho formas de comparar que sirven para cualquier medida. Evita repetir cada medida ocho veces.
+table 'Comparación'
+	lineageTag: af5ae1f3-72a2-5f07-b5eb-3b8ac8b30872
+
+	calculationGroup
+		precedence: 10
+
+		calculationItem Actual =
+				SELECTEDMEASURE ()
+
+		calculationItem 'Año anterior' =
+				CALCULATE (
+				    SELECTEDMEASURE (),
+				    CALCULATETABLE ( SAMEPERIODLASTYEAR ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () )
+				)
+
+		calculationItem Cambio =
+				VAR _antes =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        CALCULATETABLE ( SAMEPERIODLASTYEAR ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () )
+				    )
+				RETURN
+				    IF ( NOT ISBLANK ( _antes ), SELECTEDMEASURE () - _antes )
+
+		calculationItem 'Cambio %' =
+				VAR _antes =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        CALCULATETABLE ( SAMEPERIODLASTYEAR ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () )
+				    )
+				RETURN
+				    IF ( NOT ISBLANK ( _antes ), DIVIDE ( SELECTEDMEASURE () - _antes, ABS ( _antes ) ) )
+
+			formatStringDefinition = VAR _t = FORMAT ( SELECTEDMEASURE (), "+0.0 %;-0.0 %;0.0 %", "es-CO" ) RETURN """" & _t & """;""" & _t & """;""" & _t & """"
+
+		calculationItem Acumulado =
+				CALCULATE (
+				    SELECTEDMEASURE (),
+				    CALCULATETABLE ( DATESYTD ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () )
+				)
+
+		calculationItem 'Acumulado año anterior' =
+				CALCULATE (
+				    SELECTEDMEASURE (),
+				    SAMEPERIODLASTYEAR ( CALCULATETABLE ( DATESYTD ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () ) )
+				)
+
+		calculationItem 'Cambio del acumulado %' =
+				VAR _ahora =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        CALCULATETABLE ( DATESYTD ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () )
+				    )
+				VAR _antes =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        SAMEPERIODLASTYEAR ( CALCULATETABLE ( DATESYTD ( Calendario[Fecha] ), Calendario[Con datos] = TRUE () ) )
+				    )
+				RETURN
+				    IF ( NOT ISBLANK ( _antes ), DIVIDE ( _ahora - _antes, ABS ( _antes ) ) )
+
+			formatStringDefinition = VAR _t = FORMAT ( SELECTEDMEASURE (), "+0.0 %;-0.0 %;0.0 %", "es-CO" ) RETURN """" & _t & """;""" & _t & """;""" & _t & """"
+
+		calculationItem 'Últimos 12 meses' =
+				VAR _fin =
+				    CALCULATE ( MAX ( Calendario[Fecha] ), KEEPFILTERS ( Calendario[Con datos] = TRUE () ) )
+				RETURN
+				    CALCULATE ( SELECTEDMEASURE (), DATESINPERIOD ( Calendario[Fecha], _fin, -12, MONTH ) )
+
+	column 'Comparación'
+		dataType: string
+		lineageTag: 0e86aa8c-5f13-58f1-981d-0eb61f501fd3
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Orden
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 56254cc5-0940-52b3-9f9d-dcabc28c4d55
+		summarizeBy: none
+		sourceColumn: Ordinal
+

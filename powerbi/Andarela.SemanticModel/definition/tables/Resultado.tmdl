@@ -1,0 +1,30 @@
+/// Filas del estado de resultados.
+table Resultado
+	lineageTag: 5b725e2e-51ff-5df7-bdd6-9870cd1f80bd
+
+	column Concepto
+		dataType: string
+		lineageTag: 597834ab-bff9-5390-ae13-07adb4334cc2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Concepto]
+		sortByColumn: Orden
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b3ed528a-363f-5bcc-9318-2efda4ac3611
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+	partition Resultado = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Concepto", STRING,
+				    "Orden", INTEGER,
+				    { { "Venta", 1 }, { "Costo", 2 }, { "Utilidad", 3 }, { "Gastos", 4 }, { "Utilidad operativa", 5 } }
+				)
+

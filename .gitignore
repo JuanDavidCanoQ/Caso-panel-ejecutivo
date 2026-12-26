@@ -1,0 +1,24 @@
+# Lista blanca: se ignora todo salvo los archivos listados. Un archivo nuevo se agrega aqui a proposito.
+/*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/vercel.json
+!/CONFIDENCIALIDAD.md
+!/README.md
+!/404.html
+!/index.html
+!/og-image.png
+!/app/
+/app/*
+!/app/index.html
+!/imagenes/
+/imagenes/*
+!/imagenes/app/
+/imagenes/app/*
+!/imagenes/app/*.webp
+!/powerbi/
+.pbi/
+cache.abf
+localSettings.json
+__pycache__/

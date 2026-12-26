@@ -1,0 +1,26 @@
+/// Tiendas propias.
+table Tienda
+	lineageTag: 3a58bff9-59e1-572a-82f0-7d70c3325fa4
+
+	column Tienda
+		dataType: string
+		lineageTag: 43646870-96d7-5c73-96ca-9282f79af087
+		summarizeBy: none
+		sourceColumn: Tienda
+
+	column 'Ciudad de la tienda'
+		dataType: string
+		lineageTag: 07babab5-753c-5bba-82b9-8aa10b405316
+		summarizeBy: none
+		sourceColumn: Ciudad de la tienda
+
+	partition Tienda = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("tiendas.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"tienda", type text}, {"ciudad", type text}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"tienda", "Tienda"}, {"ciudad", "Ciudad de la tienda"}})
+				in
+				    Nombres
+

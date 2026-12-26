@@ -1,0 +1,17 @@
+/// Eje del gráfico de escenarios.
+table 'Curva de precio'
+	lineageTag: eff5a371-3ad8-55ca-8a1c-d235cdef36ec
+
+	column Cambio
+		dataType: double
+		formatString: +0 %;-0 %;0 %
+		lineageTag: 6f8a8bd9-c986-5fda-9bb0-5457187014e6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cambio]
+
+	partition 'Curva de precio' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( GENERATESERIES ( -15, 15, 1 ), "Cambio", DIVIDE ( [Value], 100 ) )
+

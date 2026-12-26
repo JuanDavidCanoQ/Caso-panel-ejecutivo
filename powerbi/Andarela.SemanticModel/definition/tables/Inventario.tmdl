@@ -1,0 +1,53 @@
+/// Cierre de cada mes por producto, con los días en que no hubo inventario.
+table Inventario
+	lineageTag: 4057c423-99e4-568d-b5b5-773d2b8cdb3e
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 1c10fe10-ea74-5410-8deb-fe9ee72d989e
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column 'Producto id'
+		dataType: string
+		isHidden
+		lineageTag: 694d4ff2-612b-5f15-b3cd-6c244d65a2c5
+		summarizeBy: none
+		sourceColumn: Producto id
+
+	column 'Unidades al cierre'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2bee7b73-fa90-5903-ae6c-5cf7e17d1237
+		summarizeBy: none
+		sourceColumn: Unidades al cierre
+
+	column 'Días sin'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4d2f9180-d621-5333-8d2b-f927c06873ad
+		summarizeBy: none
+		sourceColumn: Días sin
+
+	column 'Valor a costo'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7561eee4-fdc1-5c4d-b857-a853883ab3c2
+		summarizeBy: none
+		sourceColumn: Valor a costo
+
+	partition Inventario = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("inventario.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"producto_id", type text}, {"inventario_final", Int64.Type}, {"dias_sin_inventario", Int64.Type}, {"valor_a_costo", Int64.Type}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"fecha", "Fecha"}, {"producto_id", "Producto id"}, {"inventario_final", "Unidades al cierre"}, {"dias_sin_inventario", "Días sin"}, {"valor_a_costo", "Valor a costo"}})
+				in
+				    Nombres
+

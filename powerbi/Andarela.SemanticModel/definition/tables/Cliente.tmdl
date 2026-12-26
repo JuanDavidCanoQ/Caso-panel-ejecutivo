@@ -1,0 +1,46 @@
+/// Distribuidores y empresas.
+table Cliente
+	lineageTag: f4d57c70-8823-55c4-9dcf-a22a3ce0cf07
+
+	column 'Cliente id'
+		dataType: string
+		isHidden
+		lineageTag: ba07918e-bdda-5071-a3db-316763590eaa
+		summarizeBy: none
+		sourceColumn: Cliente id
+
+	column Cliente
+		dataType: string
+		lineageTag: d47a6c14-9122-5373-909f-9e1f604f549e
+		summarizeBy: none
+		sourceColumn: Cliente
+
+	column 'Tipo de cliente'
+		dataType: string
+		lineageTag: fdbc8626-d3d0-521b-b3d9-8201decfbee5
+		summarizeBy: none
+		sourceColumn: Tipo de cliente
+
+	column Ciudad
+		dataType: string
+		lineageTag: 656efff2-833c-525e-9ca8-b71bb9b956ba
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+	column 'Plazo de pago'
+		dataType: int64
+		formatString: 0
+		lineageTag: 80c1e371-bb28-503a-9ff3-3bee55b8f5d8
+		summarizeBy: none
+		sourceColumn: Plazo de pago
+
+	partition Cliente = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("clientes.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"cliente_id", type text}, {"cliente", type text}, {"tipo", type text}, {"ciudad", type text}, {"plazo_pago_dias", Int64.Type}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"cliente_id", "Cliente id"}, {"cliente", "Cliente"}, {"tipo", "Tipo de cliente"}, {"ciudad", "Ciudad"}, {"plazo_pago_dias", "Plazo de pago"}})
+				in
+				    Nombres
+

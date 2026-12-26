@@ -1,0 +1,44 @@
+/// Presupuesto mensual por línea y canal. Llega a línea, no a producto.
+table Presupuesto
+	lineageTag: a417a589-a6e9-5d49-8253-5bd619991e59
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: f93e35ad-9497-5806-8515-a52f17586d26
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column 'Línea id'
+		dataType: string
+		isHidden
+		lineageTag: ef5e08f3-42e3-54eb-ba60-9f84e2f64ee4
+		summarizeBy: none
+		sourceColumn: Línea id
+
+	column 'Canal id'
+		dataType: string
+		isHidden
+		lineageTag: a2980c9a-9d33-50d4-854e-9c12de6e981f
+		summarizeBy: none
+		sourceColumn: Canal id
+
+	column 'Valor presupuesto'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d3e8d9a1-7545-570b-bc92-03d8ce48d299
+		summarizeBy: none
+		sourceColumn: Valor presupuesto
+
+	partition Presupuesto = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("presupuesto.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"linea_id", type text}, {"canal_id", type text}, {"presupuesto", Int64.Type}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"fecha", "Fecha"}, {"linea_id", "Línea id"}, {"canal_id", "Canal id"}, {"presupuesto", "Valor presupuesto"}})
+				in
+				    Nombres
+

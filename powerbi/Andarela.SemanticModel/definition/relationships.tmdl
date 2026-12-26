@@ -1,0 +1,81 @@
+relationship 8afe27a0-0563-5353-83a0-62a6d8ca4e52
+	fromColumn: Ventas.Fecha
+	toColumn: Calendario.Fecha
+
+relationship 98b5d67f-c29c-54b3-a0b0-e32c6fbcec73
+	fromColumn: Ventas.'Producto id'
+	toColumn: Producto.'Producto id'
+
+relationship be4bc1d9-14c3-54cc-9e35-13cfff64e261
+	fromColumn: Ventas.'Canal id'
+	toColumn: Canal.'Canal id'
+
+relationship f73abc5f-6a3a-5561-a431-3006d516d236
+	fromColumn: Presupuesto.Fecha
+	toColumn: Calendario.Fecha
+
+relationship 3bf5ffbd-bd5f-5529-9a37-735c6a7435c5
+	fromColumn: Presupuesto.'Línea id'
+	toColumn: 'Línea'.'Línea'
+
+relationship cb31a902-a4c3-5720-825d-5625fc5309ef
+	fromColumn: Presupuesto.'Canal id'
+	toColumn: Canal.'Canal id'
+
+relationship 5dd6af9f-fd3f-508a-bebc-29670aceba23
+	fromColumn: Inventario.Fecha
+	toColumn: Calendario.Fecha
+
+relationship d99b1598-cbeb-5d15-8023-5b21f67ed20b
+	fromColumn: Inventario.'Producto id'
+	toColumn: Producto.'Producto id'
+
+relationship 8568be9e-feca-52d0-9d59-ddda6b422eda
+	fromColumn: Producto.'Línea id'
+	toColumn: 'Línea'.'Línea'
+
+relationship a8b62902-a32a-5c9c-b66f-fc80aefcdf52
+	fromColumn: Compras.'Fecha pedido'
+	toColumn: Calendario.Fecha
+
+relationship 17106cb9-ebc6-53df-9481-64f4f3ad090f
+	fromColumn: Compras.'Producto id'
+	toColumn: Producto.'Producto id'
+
+relationship ae2bcb41-f8ae-5582-ac15-e441d92fd582
+	fromColumn: Compras.'Proveedor id'
+	toColumn: Proveedor.'Proveedor id'
+
+relationship 63613754-5404-53ae-8f41-a7862eaf3d47
+	fromColumn: 'Ventas por cliente'.Fecha
+	toColumn: Calendario.Fecha
+
+relationship eeda0580-9cdd-5a32-be70-8f118e6dcd60
+	fromColumn: 'Ventas por cliente'.'Cliente id'
+	toColumn: Cliente.'Cliente id'
+
+relationship d2102eb2-6129-5a4d-a435-e7caf2adb4d4
+	fromColumn: 'Ventas por tienda'.Fecha
+	toColumn: Calendario.Fecha
+
+relationship 9c785c93-fcd3-5d36-bbd6-ff93fffea16f
+	fromColumn: 'Ventas por tienda'.'Tienda id'
+	toColumn: Tienda.Tienda
+
+relationship 02037db8-b3e7-5dec-8a25-27b53224e52f
+	fromColumn: 'Tienda en línea'.Fecha
+	toColumn: Calendario.Fecha
+
+relationship 66aca157-b481-5ae3-a6f2-37542a98e6fa
+	fromColumn: Servicio.Fecha
+	toColumn: Calendario.Fecha
+
+relationship 7e186f0b-eeb7-5341-8df1-fcac767876a9
+	fromColumn: Gastos.Fecha
+	toColumn: Calendario.Fecha
+
+relationship 185e506f-617d-5750-8a2d-9c45ded9e59b
+	isActive: false
+	fromColumn: Compras.'Fecha llegada'
+	toColumn: Calendario.Fecha
+

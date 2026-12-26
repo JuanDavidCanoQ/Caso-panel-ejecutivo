@@ -1,0 +1,121 @@
+producto_id,producto,tipo,linea_id
+AND-001,Carpa Risco 2 personas,Carpa,Dormir
+AND-002,Carpa Risco 3 personas,Carpa,Dormir
+AND-003,Carpa Risco 4 personas,Carpa,Dormir
+AND-004,Carpa Risco 6 personas,Carpa,Dormir
+AND-005,Carpa Colibrí 2 personas,Carpa,Dormir
+AND-006,Carpa Colibrí 3 personas,Carpa,Dormir
+AND-007,Saco de dormir Quebrada 10 °C,Saco de dormir,Dormir
+AND-008,Saco de dormir Quebrada 5 °C,Saco de dormir,Dormir
+AND-009,Saco de dormir Quebrada 0 °C,Saco de dormir,Dormir
+AND-010,Saco de dormir Páramo 10 °C,Saco de dormir,Dormir
+AND-011,Saco de dormir Páramo 5 °C,Saco de dormir,Dormir
+AND-012,Saco de dormir Páramo 0 °C,Saco de dormir,Dormir
+AND-013,Colchoneta Quebrada plegable,Colchoneta,Dormir
+AND-014,Colchoneta Quebrada inflable,Colchoneta,Dormir
+AND-015,Colchoneta Risco plegable,Colchoneta,Dormir
+AND-016,Colchoneta Risco inflable,Colchoneta,Dormir
+AND-017,Colchoneta Laguna plegable,Colchoneta,Dormir
+AND-018,Hamaca Bruma sencilla,Hamaca,Dormir
+AND-019,Hamaca Bruma doble,Hamaca,Dormir
+AND-020,Hamaca Laguna sencilla,Hamaca,Dormir
+AND-021,Hamaca Laguna doble,Hamaca,Dormir
+AND-022,Morral de viaje Bruma 40 L,Morral de viaje,Cargar
+AND-023,Morral de viaje Bruma 55 L,Morral de viaje,Cargar
+AND-024,Morral de viaje Bruma 65 L,Morral de viaje,Cargar
+AND-025,Morral de viaje Roble 40 L,Morral de viaje,Cargar
+AND-026,Morral de viaje Roble 55 L,Morral de viaje,Cargar
+AND-027,Morral de viaje Roble 65 L,Morral de viaje,Cargar
+AND-028,Morral diario Colibrí 18 L,Morral diario,Cargar
+AND-029,Morral diario Colibrí 24 L,Morral diario,Cargar
+AND-030,Morral diario Colibrí 30 L,Morral diario,Cargar
+AND-031,Morral diario Laguna 18 L,Morral diario,Cargar
+AND-032,Morral diario Laguna 24 L,Morral diario,Cargar
+AND-033,Morral diario Laguna 30 L,Morral diario,Cargar
+AND-034,Morral diario Guadua 18 L,Morral diario,Cargar
+AND-035,Morral diario Guadua 24 L,Morral diario,Cargar
+AND-036,Canguro Guadua pequeño,Canguro,Cargar
+AND-037,Canguro Guadua grande,Canguro,Cargar
+AND-038,Canguro Colibrí pequeño,Canguro,Cargar
+AND-039,Canguro Colibrí grande,Canguro,Cargar
+AND-040,Canguro Niebla pequeño,Canguro,Cargar
+AND-041,Maleta de cabina Roble 35 L,Maleta de cabina,Cargar
+AND-042,Maleta de cabina Roble 40 L,Maleta de cabina,Cargar
+AND-043,Maleta de cabina Páramo 35 L,Maleta de cabina,Cargar
+AND-044,Maleta de cabina Páramo 40 L,Maleta de cabina,Cargar
+AND-045,Estufa portátil Páramo un puesto,Estufa portátil,Cocinar
+AND-046,Estufa portátil Páramo dos puestos,Estufa portátil,Cocinar
+AND-047,Estufa portátil Colibrí un puesto,Estufa portátil,Cocinar
+AND-048,Estufa portátil Colibrí dos puestos,Estufa portátil,Cocinar
+AND-049,Estufa portátil Quebrada un puesto,Estufa portátil,Cocinar
+AND-050,Juego de ollas Niebla 2 personas,Juego de ollas,Cocinar
+AND-051,Juego de ollas Niebla 4 personas,Juego de ollas,Cocinar
+AND-052,Juego de ollas Quebrada 2 personas,Juego de ollas,Cocinar
+AND-053,Juego de ollas Quebrada 4 personas,Juego de ollas,Cocinar
+AND-054,Termo Risco 500 ml,Termo,Cocinar
+AND-055,Termo Risco 1 L,Termo,Cocinar
+AND-056,Termo Niebla 500 ml,Termo,Cocinar
+AND-057,Termo Niebla 1 L,Termo,Cocinar
+AND-058,Termo Arrayán 500 ml,Termo,Cocinar
+AND-059,Termo Arrayán 1 L,Termo,Cocinar
+AND-060,Botella Páramo 600 ml,Botella,Cocinar
+AND-061,Botella Páramo 750 ml,Botella,Cocinar
+AND-062,Botella Páramo 1 L,Botella,Cocinar
+AND-063,Botella Sendero 600 ml,Botella,Cocinar
+AND-064,Botella Sendero 750 ml,Botella,Cocinar
+AND-065,Botella Sendero 1 L,Botella,Cocinar
+AND-066,Botella Yarumo 600 ml,Botella,Cocinar
+AND-067,Botella Yarumo 750 ml,Botella,Cocinar
+AND-068,Nevera portátil Laguna 20 L,Nevera portátil,Cocinar
+AND-069,Nevera portátil Laguna 35 L,Nevera portátil,Cocinar
+AND-070,Nevera portátil Risco 20 L,Nevera portátil,Cocinar
+AND-071,Nevera portátil Risco 35 L,Nevera portátil,Cocinar
+AND-072,Linterna frontal Páramo 200 lúmenes,Linterna frontal,Iluminar
+AND-073,Linterna frontal Páramo 350 lúmenes,Linterna frontal,Iluminar
+AND-074,Linterna frontal Mirador 200 lúmenes,Linterna frontal,Iluminar
+AND-075,Linterna frontal Mirador 350 lúmenes,Linterna frontal,Iluminar
+AND-076,Linterna frontal Risco 200 lúmenes,Linterna frontal,Iluminar
+AND-077,Linterna frontal Risco 350 lúmenes,Linterna frontal,Iluminar
+AND-078,Lámpara de carpa Mirador de pilas,Lámpara de carpa,Iluminar
+AND-079,Lámpara de carpa Mirador recargable,Lámpara de carpa,Iluminar
+AND-080,Lámpara de carpa Risco de pilas,Lámpara de carpa,Iluminar
+AND-081,Lámpara de carpa Risco recargable,Lámpara de carpa,Iluminar
+AND-082,Lámpara de carpa Bruma de pilas,Lámpara de carpa,Iluminar
+AND-083,Batería externa Quebrada 10.000 mAh,Batería externa,Iluminar
+AND-084,Batería externa Quebrada 20.000 mAh,Batería externa,Iluminar
+AND-085,Batería externa Yarumo 10.000 mAh,Batería externa,Iluminar
+AND-086,Batería externa Yarumo 20.000 mAh,Batería externa,Iluminar
+AND-087,Batería externa Bruma 10.000 mAh,Batería externa,Iluminar
+AND-088,Batería externa Bruma 20.000 mAh,Batería externa,Iluminar
+AND-089,Panel solar Yarumo 20 W,Panel solar,Iluminar
+AND-090,Panel solar Yarumo 30 W,Panel solar,Iluminar
+AND-091,Panel solar Risco 20 W,Panel solar,Iluminar
+AND-092,Chaqueta impermeable Bruma hombre,Chaqueta impermeable,Vestir
+AND-093,Chaqueta impermeable Bruma mujer,Chaqueta impermeable,Vestir
+AND-094,Chaqueta impermeable Niebla hombre,Chaqueta impermeable,Vestir
+AND-095,Chaqueta impermeable Niebla mujer,Chaqueta impermeable,Vestir
+AND-096,Chaqueta impermeable Laguna hombre,Chaqueta impermeable,Vestir
+AND-097,Chaqueta impermeable Laguna mujer,Chaqueta impermeable,Vestir
+AND-098,Chaqueta impermeable Sendero hombre,Chaqueta impermeable,Vestir
+AND-099,Camiseta técnica Ceiba hombre,Camiseta técnica,Vestir
+AND-100,Camiseta técnica Ceiba mujer,Camiseta técnica,Vestir
+AND-101,Camiseta técnica Laguna hombre,Camiseta técnica,Vestir
+AND-102,Camiseta técnica Laguna mujer,Camiseta técnica,Vestir
+AND-103,Camiseta técnica Yarumo hombre,Camiseta técnica,Vestir
+AND-104,Camiseta técnica Yarumo mujer,Camiseta técnica,Vestir
+AND-105,Camiseta técnica Arrayán hombre,Camiseta técnica,Vestir
+AND-106,Camiseta técnica Arrayán mujer,Camiseta técnica,Vestir
+AND-107,Pantalón convertible Ceiba hombre,Pantalón convertible,Vestir
+AND-108,Pantalón convertible Ceiba mujer,Pantalón convertible,Vestir
+AND-109,Pantalón convertible Colibrí hombre,Pantalón convertible,Vestir
+AND-110,Pantalón convertible Colibrí mujer,Pantalón convertible,Vestir
+AND-111,Pantalón convertible Mirador hombre,Pantalón convertible,Vestir
+AND-112,Botas Guadua hombre,Botas,Vestir
+AND-113,Botas Guadua mujer,Botas,Vestir
+AND-114,Botas Sendero hombre,Botas,Vestir
+AND-115,Botas Sendero mujer,Botas,Vestir
+AND-116,Botas Roble hombre,Botas,Vestir
+AND-117,Botas Roble mujer,Botas,Vestir
+AND-118,Medias térmicas Sendero cortas,Medias térmicas,Vestir
+AND-119,Medias térmicas Sendero largas,Medias térmicas,Vestir
+AND-120,Medias térmicas Ceiba cortas,Medias térmicas,Vestir

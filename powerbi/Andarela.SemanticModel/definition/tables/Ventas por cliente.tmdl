@@ -1,0 +1,37 @@
+/// Venta mensual de distribuidores y empresas.
+table 'Ventas por cliente'
+	lineageTag: 31123ff1-033f-5c44-b67a-4da92686f0f6
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 2b3634be-b5c7-5c97-add9-5ac63564ef94
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column 'Cliente id'
+		dataType: string
+		isHidden
+		lineageTag: 6c372964-24bf-5c41-83d4-e52a16fcfabc
+		summarizeBy: none
+		sourceColumn: Cliente id
+
+	column 'Valor cliente'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1551a178-7c3b-5f7c-ba20-d04fdfeba44f
+		summarizeBy: none
+		sourceColumn: Valor cliente
+
+	partition 'Ventas por cliente' = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("ventas_cliente.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"cliente_id", type text}, {"venta", Int64.Type}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"fecha", "Fecha"}, {"cliente_id", "Cliente id"}, {"venta", "Valor cliente"}})
+				in
+				    Nombres
+

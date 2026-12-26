@@ -1,0 +1,48 @@
+/// Medida que muestra el explorador.
+table 'Medida elegida'
+	lineageTag: 943787ff-1c0a-574d-b095-fedaf7586214
+
+	column 'Medida elegida'
+		dataType: string
+		lineageTag: a2ffa3b7-5748-501a-a6ec-3adf007d6886
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: Orden
+
+		relatedColumnDetails
+			groupByColumn: Campos
+
+	column Campos
+		dataType: string
+		isHidden
+		lineageTag: 55f41773-b0ba-54e2-b903-7588cbb653c8
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: Orden
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 87875261-eeda-576f-825d-51dddc516afa
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition 'Medida elegida' = calculated
+		mode: import
+		source =
+				{
+				    ( "Venta", NAMEOF ( 'Medidas'[Venta] ), 0 ),
+				    ( "Unidades", NAMEOF ( 'Medidas'[Unidades] ), 1 ),
+				    ( "Utilidad", NAMEOF ( 'Medidas'[Utilidad] ), 2 ),
+				    ( "Margen %", NAMEOF ( 'Medidas'[Margen %] ), 3 ),
+				    ( "Precio promedio", NAMEOF ( 'Medidas'[Precio promedio] ), 4 ),
+				    ( "Venta perdida", NAMEOF ( 'Medidas'[Venta perdida] ), 5 )
+				}
+

@@ -1,0 +1,40 @@
+/// Catálogo de productos.
+table Producto
+	lineageTag: 8baf2928-e874-58bc-8229-f9dbd300494c
+
+	column 'Producto id'
+		dataType: string
+		isHidden
+		lineageTag: 45af3a2c-7776-54fd-8134-d6e83ac0df50
+		summarizeBy: none
+		sourceColumn: Producto id
+
+	column Producto
+		dataType: string
+		lineageTag: dc9db22e-441f-5477-8aa0-a633fed42875
+		summarizeBy: none
+		sourceColumn: Producto
+
+	column Tipo
+		dataType: string
+		lineageTag: 8fbaaecf-6b14-56cb-83b5-f7aa53037851
+		summarizeBy: none
+		sourceColumn: Tipo
+
+	column 'Línea id'
+		dataType: string
+		isHidden
+		lineageTag: b415bbd6-2e2c-5e1b-8a56-60986afb8743
+		summarizeBy: none
+		sourceColumn: Línea id
+
+	partition Producto = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("productos.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"producto_id", type text}, {"producto", type text}, {"tipo", type text}, {"linea_id", type text}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"producto_id", "Producto id"}, {"producto", "Producto"}, {"tipo", "Tipo"}, {"linea_id", "Línea id"}})
+				in
+				    Nombres
+

@@ -1,0 +1,47 @@
+/// Dimensión que muestra el explorador.
+table 'Ver por'
+	lineageTag: cf7a9c3f-ad40-5a61-a491-3f782b1e176a
+
+	column 'Ver por'
+		dataType: string
+		lineageTag: e8f6ff0d-1eb9-5c35-8bbb-7a2e907e9080
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: Orden
+
+		relatedColumnDetails
+			groupByColumn: Campos
+
+	column Campos
+		dataType: string
+		isHidden
+		lineageTag: c71e4882-4777-5da6-bb39-884c882c850a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: Orden
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 65d37457-dec5-5940-9bdd-d2558e1a9c64
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition 'Ver por' = calculated
+		mode: import
+		source =
+				{
+				    ( "Canal", NAMEOF ( 'Canal'[Canal] ), 0 ),
+				    ( "Línea", NAMEOF ( 'Línea'[Línea] ), 1 ),
+				    ( "Tipo de producto", NAMEOF ( 'Producto'[Tipo] ), 2 ),
+				    ( "Producto", NAMEOF ( 'Producto'[Producto] ), 3 ),
+				    ( "Mes", NAMEOF ( 'Calendario'[Mes] ), 4 )
+				}
+

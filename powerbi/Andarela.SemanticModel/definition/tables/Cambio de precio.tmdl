@@ -1,0 +1,17 @@
+/// Cambio de precio que se prueba en el escenario.
+table 'Cambio de precio'
+	lineageTag: 89b7414f-8cdf-59c3-8ac1-1e1513b094f9
+
+	column 'Cambio de precio'
+		dataType: double
+		formatString: +0 %;-0 %;0 %
+		lineageTag: 6ab380ac-82be-5633-bdab-c456a281046b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cambio de precio]
+
+	partition 'Cambio de precio' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( GENERATESERIES ( -15, 15, 1 ), "Cambio de precio", DIVIDE ( [Value], 100 ) )
+

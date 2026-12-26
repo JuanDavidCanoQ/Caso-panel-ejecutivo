@@ -1,0 +1,73 @@
+cliente_id,cliente,tipo,ciudad,plazo_pago_dias
+CLI-001,Cliente 001,Distribuidor,Tunja,30
+CLI-002,Cliente 002,Distribuidor,Armenia,60
+CLI-003,Cliente 003,Distribuidor,Neiva,45
+CLI-004,Cliente 004,Distribuidor,Cali,45
+CLI-005,Cliente 005,Distribuidor,Popayán,30
+CLI-006,Cliente 006,Distribuidor,Pereira,45
+CLI-007,Cliente 007,Distribuidor,Neiva,45
+CLI-008,Cliente 008,Distribuidor,Pereira,60
+CLI-009,Cliente 009,Distribuidor,Cali,30
+CLI-010,Cliente 010,Distribuidor,Pasto,45
+CLI-011,Cliente 011,Distribuidor,Bogotá,60
+CLI-012,Cliente 012,Distribuidor,Pereira,30
+CLI-013,Cliente 013,Distribuidor,Santa Marta,60
+CLI-014,Cliente 014,Distribuidor,Medellín,30
+CLI-015,Cliente 015,Distribuidor,Medellín,45
+CLI-016,Cliente 016,Distribuidor,Bogotá,60
+CLI-017,Cliente 017,Distribuidor,Pereira,45
+CLI-018,Cliente 018,Distribuidor,Popayán,45
+CLI-019,Cliente 019,Distribuidor,Pasto,60
+CLI-020,Cliente 020,Distribuidor,Bogotá,30
+CLI-021,Cliente 021,Distribuidor,Santa Marta,60
+CLI-022,Cliente 022,Distribuidor,Santa Marta,45
+CLI-023,Cliente 023,Distribuidor,Santa Marta,45
+CLI-024,Cliente 024,Distribuidor,Armenia,60
+CLI-025,Cliente 025,Distribuidor,Medellín,45
+CLI-026,Cliente 026,Distribuidor,Tunja,60
+CLI-027,Cliente 027,Distribuidor,Bucaramanga,60
+CLI-028,Cliente 028,Distribuidor,Bogotá,45
+CLI-029,Cliente 029,Distribuidor,Bucaramanga,45
+CLI-030,Cliente 030,Distribuidor,Ibagué,60
+CLI-031,Cliente 031,Distribuidor,Pereira,60
+CLI-032,Cliente 032,Distribuidor,Bucaramanga,60
+CLI-033,Cliente 033,Distribuidor,Pereira,30
+CLI-034,Cliente 034,Distribuidor,Ibagué,60
+CLI-035,Cliente 035,Distribuidor,Bogotá,30
+CLI-036,Cliente 036,Distribuidor,Bogotá,45
+CLI-037,Cliente 037,Distribuidor,Medellín,30
+CLI-038,Cliente 038,Distribuidor,Armenia,30
+CLI-039,Cliente 039,Distribuidor,Medellín,30
+CLI-040,Cliente 040,Distribuidor,Pereira,60
+CLI-041,Cliente 041,Distribuidor,Santa Marta,30
+CLI-042,Cliente 042,Distribuidor,Bucaramanga,45
+CLI-043,Cliente 043,Distribuidor,Pereira,30
+CLI-044,Cliente 044,Distribuidor,Ibagué,30
+CLI-045,Cliente 045,Distribuidor,Ibagué,30
+CLI-046,Cliente 046,Distribuidor,Armenia,45
+CLI-047,Cliente 047,Empresa,Bogotá,45
+CLI-048,Cliente 048,Empresa,Cali,60
+CLI-049,Cliente 049,Empresa,Neiva,60
+CLI-050,Cliente 050,Empresa,Medellín,45
+CLI-051,Cliente 051,Empresa,Pasto,60
+CLI-052,Cliente 052,Empresa,Santa Marta,45
+CLI-053,Cliente 053,Empresa,Pereira,30
+CLI-054,Cliente 054,Empresa,Bucaramanga,45
+CLI-055,Cliente 055,Empresa,Pereira,30
+CLI-056,Cliente 056,Empresa,Neiva,30
+CLI-057,Cliente 057,Empresa,Pasto,60
+CLI-058,Cliente 058,Empresa,Tunja,45
+CLI-059,Cliente 059,Empresa,Armenia,45
+CLI-060,Cliente 060,Empresa,Tunja,30
+CLI-061,Cliente 061,Empresa,Pereira,60
+CLI-062,Cliente 062,Empresa,Cali,30
+CLI-063,Cliente 063,Empresa,Ibagué,60
+CLI-064,Cliente 064,Empresa,Armenia,60
+CLI-065,Cliente 065,Empresa,Ibagué,60
+CLI-066,Cliente 066,Empresa,Pereira,45
+CLI-067,Cliente 067,Empresa,Cali,45
+CLI-068,Cliente 068,Empresa,Popayán,45
+CLI-069,Cliente 069,Empresa,Ibagué,60
+CLI-070,Cliente 070,Empresa,Medellín,60
+CLI-071,Cliente 071,Empresa,Ibagué,30
+CLI-072,Cliente 072,Empresa,Popayán,30

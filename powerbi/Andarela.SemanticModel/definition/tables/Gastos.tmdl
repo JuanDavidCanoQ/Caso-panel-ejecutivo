@@ -1,0 +1,42 @@
+/// Gasto mensual por área y concepto.
+table Gastos
+	lineageTag: 31c783cd-fe61-572b-b746-32a2dc9207bc
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 3f74cdea-5d76-5cc0-8976-638ac3dad496
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column 'Área'
+		dataType: string
+		lineageTag: 6209c1e7-de08-56a2-8e18-b3ab4f88c901
+		summarizeBy: none
+		sourceColumn: Área
+
+	column Concepto
+		dataType: string
+		lineageTag: 08afa575-e384-5af1-aa87-be208164559e
+		summarizeBy: none
+		sourceColumn: Concepto
+
+	column 'Valor gasto'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4201e464-0f8d-51ab-ba9c-14c1cb193f8f
+		summarizeBy: none
+		sourceColumn: Valor gasto
+
+	partition Gastos = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("gastos.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"area", type text}, {"concepto", type text}, {"valor", Int64.Type}}, "en-US"),
+				    Nombres = Table.RenameColumns(Tipos, {{"fecha", "Fecha"}, {"area", "Área"}, {"concepto", "Concepto"}, {"valor", "Valor gasto"}})
+				in
+				    Nombres
+

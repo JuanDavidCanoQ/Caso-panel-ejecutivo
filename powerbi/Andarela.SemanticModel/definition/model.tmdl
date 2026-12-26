@@ -1,0 +1,41 @@
+model Model
+	culture: es-CO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-CO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Calendario
+ref table 'Cambio de precio'
+ref table Canal
+ref table 'Clase ABC'
+ref table Cliente
+ref table 'Comparación'
+ref table Compras
+ref table 'Curva de precio'
+ref table Gastos
+ref table Inventario
+ref table 'Línea'
+ref table 'Medida elegida'
+ref table Medidas
+ref table Presupuesto
+ref table Producto
+ref table Proveedor
+ref table Resultado
+ref table Segmentos
+ref table Sensibilidad
+ref table Servicio
+ref table Tienda
+ref table 'Tienda en línea'
+ref table Ventas
+ref table 'Ventas por cliente'
+ref table 'Ventas por tienda'
+ref table 'Ver por'
+
+ref role 'Ventas en línea'
+ref role 'Productos importados'
+

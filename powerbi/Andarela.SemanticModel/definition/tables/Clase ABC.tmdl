@@ -1,0 +1,39 @@
+/// Límites de las clases A, B y C.
+table 'Clase ABC'
+	lineageTag: eebd5d39-1710-52de-8665-ae874d914d96
+
+	column 'Clase ABC'
+		dataType: string
+		lineageTag: cb1040ff-50a3-5db5-9246-cfcff57114a4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Clase ABC]
+
+	column Desde
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 4084bd05-894f-5501-adb9-6db8616a5b23
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Desde]
+
+	column Hasta
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 8eb7b4ef-b1fc-535c-8652-0748ec6122fc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Hasta]
+
+	partition 'Clase ABC' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Clase ABC", STRING,
+				    "Desde", DOUBLE,
+				    "Hasta", DOUBLE,
+				    { { "A", 0, 0.8 }, { "B", 0.8, 0.95 }, { "C", 0.95, 1.000001 } }
+				)
+
