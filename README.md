@@ -9,6 +9,10 @@ Caso de negocio de **Juan David Cano**. Rediseño completo del análisis comerci
 
 **En línea:** https://caso-panel-ejecutivo.vercel.app
 
+**Demostración para usar:** [`app/index.html`](https://caso-panel-ejecutivo.vercel.app/app/index.html). Se escribió desde cero con Andarela, una empresa ficticia: muestra la misma idea con otra estructura y datos sintéticos.
+
+![Demostración del panel en un portátil y un teléfono](imagenes/app/lamina-oscuro-es.webp)
+
 > **Confidencialidad.** Las capturas del tablero se tomaron sobre una copia del modelo cargada con datos sintéticos: cifras y nombres comerciales (clientes, marcas, proveedores, canales, oficinas, líneas de producto, logotipo) son ficticios y no se derivan de los de la empresa. Las cifras de construcción del proyecto (páginas, tablas, relaciones, medidas, pruebas) son reales. El nombre de la empresa no se publica. Ver [`CONFIDENCIALIDAD.md`](CONFIDENCIALIDAD.md) y [`docs/06_anonimizacion.md`](docs/06_anonimizacion.md).
 
 ![Inicio del tablero](imagenes/vistas/01_inicio.png)
@@ -76,6 +80,8 @@ Business case by **Juan David Cano**. A full redesign of the sales analytics of 
 2. **An interactive web dashboard**, used internally by the team and management, that replicates the report in the browser and is automatically verified against the model.
 
 **Live:** https://caso-panel-ejecutivo.vercel.app/?lang=en
+
+**Interactive demo:** [`app/index.html`](https://caso-panel-ejecutivo.vercel.app/app/index.html?lang=en). Written from scratch around Andarela, a fictional company: it shows the same idea with a different structure and synthetic data.
 
 > **Confidentiality.** The dashboard screenshots were taken on a copy of the model loaded with synthetic data: figures and commercial names (customers, brands, suppliers, channels, sales offices, product lines, logo) are fictitious and are not derived from the company's. The build figures (pages, tables, relationships, measures, tests) are real. The company name is withheld. See [`CONFIDENCIALIDAD.md`](CONFIDENCIALIDAD.md) and [`docs/06_anonimizacion.md`](docs/06_anonimizacion.md) (in Spanish).
 

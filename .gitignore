@@ -8,6 +8,10 @@
 !/README.md
 !/404.html
 !/index.html
+!/og-image.png
+!/app/
+/app/*
+!/app/index.html
 !/docs/
 /docs/*
 !/docs/01_arquitectura_y_conexiones.md
@@ -18,6 +22,9 @@
 !/docs/06_anonimizacion.md
 !/imagenes/
 /imagenes/*
+!/imagenes/app/
+/imagenes/app/*
+!/imagenes/app/*.webp
 !/imagenes/portada.png
 !/imagenes/diagramas/
 !/imagenes/funciones/
