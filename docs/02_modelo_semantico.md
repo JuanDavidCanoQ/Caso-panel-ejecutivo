@@ -95,8 +95,8 @@ Se nombran las llaves y los campos representativos. Las demás columnas existen 
 
 ## Reglas del modelo
 
-1. **El volumen no se suma entre unidades (R19).** Toda medida de volumen o precio se segmenta por unidad de referencia (m², unidades, kg, piezas…). La tabla `dim_unidad` marca qué unidades son válidas (`es_valida`).
+1. **El volumen no se suma entre unidades.** Toda medida de volumen o precio se segmenta por unidad de referencia (m², unidades, kg, piezas…). La tabla `dim_unidad` marca qué unidades son válidas (`es_valida`).
 2. **Fechas por el calendario.** Los filtros de periodo se aplican sobre `dim_calendario`, no sobre columnas de las tablas de hechos; así llegan también a presupuestos, compras e inventarios.
 3. **Periodos comparables.** La comparación es contra el mismo tramo del año anterior (`SAMEPERIODLASTYEAR`), no contra el año completo.
 4. **Presupuesto por canal desde su propia tabla.** El cumplimiento por canal usa `hechos_ppto_oficina`; el de producto, `hechos_ppto_producto`.
-5. **Contrato de tabla (R27).** La tabla de ventas conserva nombre, columnas y tipos aunque cambie el origen. Así el informe sobrevivió a la migración de MySQL a SAP BW sin tocar medidas ni visuales.
+5. **Contrato de tabla.** La tabla de ventas conserva nombre, columnas y tipos aunque cambie el origen. Así el informe sobrevivió a la migración de MySQL a SAP BW sin tocar medidas ni visuales.

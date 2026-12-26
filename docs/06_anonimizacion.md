@@ -22,7 +22,7 @@ Las imágenes del tablero web son capturas reales del diseño, tomadas sobre una
 | Logotipo | Monograma genérico |
 | Esquema del modelo | Nombres de tablas y columnas genéricos (`hechos_…`, `dim_…`), solo columnas representativas y medidas de los ejemplos renombradas; los conteos son reales |
 | Capturas con nombres del modelo | Panel de datos de Power BI Desktop y ventana «Ver información»: nombres de tablas, columnas, medidas y DAX desenfocados |
-| Capturas de Power BI Desktop | Lienzo desenfocado (muestra cifras reales) |
+| Capturas de Power BI Desktop | Lienzo tapado: no se ve ninguna cifra |
 | Tablero original («antes») | Desenfocado hasta ser ilegible |
 | Conexiones | Sin servidores, rutas de archivo ni nombres de cubos |
 

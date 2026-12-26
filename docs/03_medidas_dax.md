@@ -27,7 +27,7 @@
 | Imagen SVG | 42 |
 | Color condicional | 5 |
 
-Casi la mitad devuelve **texto**: titulares, narrativas, subtítulos con periodo y etiquetas. Ningún texto con cifras se escribe a mano en el informe (regla R17).
+Casi la mitad devuelve **texto**: titulares, narrativas, subtítulos con periodo y etiquetas. Ningún texto con cifras se escribe a mano en el informe.
 
 ## Funciones más usadas (ocurrencias)
 
@@ -59,7 +59,7 @@ Casi la mitad devuelve **texto**: titulares, narrativas, subtítulos con periodo
 
 ### Efecto precio sin mezclar unidades
 
-Descompone la variación de venta en efecto precio sumando unidad por unidad, solo en unidades válidas (R19).
+Descompone la variación de venta en efecto precio sumando unidad por unidad, solo en unidades válidas.
 
 ```dax
 Efecto Precio Total =
@@ -75,7 +75,7 @@ SUMX (
 )
 ```
 
-### Texto con cifra (R17)
+### Texto con cifra
 
 La variación se escribe desde el modelo, con flecha y formato colombiano; vacía si no hay año anterior.
 

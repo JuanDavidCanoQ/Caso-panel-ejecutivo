@@ -2,7 +2,7 @@
 
 ![Power BI Desktop](../imagenes/powerbi/pbi_desktop_informe.png)
 
-*Proyecto abierto en Power BI Desktop. El lienzo está desenfocado porque muestra cifras reales; las vistas legibles (con cifras ficticias) están en `imagenes/vistas/`.*
+*Proyecto abierto en Power BI Desktop. El lienzo está tapado y no deja ver ninguna cifra; las vistas legibles (con cifras ficticias) están en `imagenes/vistas/`.*
 
 ## Las 16 páginas
 
