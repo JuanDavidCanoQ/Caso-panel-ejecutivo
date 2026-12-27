@@ -15,6 +15,8 @@ Un modelo semántico y tres informes de Power BI, guardados como texto (formato 
 2. Abre cualquiera de los tres archivos `.pbip` con Power BI Desktop.
 3. Pulsa **Actualizar**. Los datos se leen de este mismo repositorio; si pide credenciales, elige **Anónimo**. Para usar la copia local, cambia el parámetro `Carpeta` por la ruta de `powerbi\datos\`, terminada en `\`.
 
+Los informes vienen en tema oscuro. Las imágenes claras de la página son los mismos informes con otros colores.
+
 ## Qué hay adentro
 | Carpeta | Contenido |
 |---|---|
@@ -39,7 +41,7 @@ Un modelo semántico y tres informes de Power BI, guardados como texto (formato 
 
 ## English
 
-A semantic model and three Power BI reports, saved as text (PBIP format: TMDL and PBIR). Andarela is a fictional company and **all data is synthetic**. The reports are in Spanish.
+A semantic model and three Power BI reports, saved as text (PBIP format: TMDL and PBIR). Andarela is a fictional company and **all data is synthetic**. The reports are in Spanish. They use a dark theme; the light images on the page show the same reports with different colors.
 
 | Report | Questions it answers |
 |---|---|
