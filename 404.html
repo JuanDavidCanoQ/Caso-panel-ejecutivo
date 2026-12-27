@@ -56,7 +56,9 @@
   --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
   /* Medidas de la estructura */
   --nav-h:64px; --band-h:60px; --maxw:1180px; --gutter:24px;
+  color-scheme:light;
 }
+:root:has(body.theme-dark){color-scheme:dark} /* barras de desplazamiento y controles del navegador, del mismo tema */
 body.theme-dark{
   --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
   --line:#25324A; --line-strong:#374863;
@@ -80,7 +82,10 @@ html,body{margin:0;padding:0}
 :where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
 :where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
 body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
-  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;transition:background .25s ease,color .25s ease}
+  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative}
+/* Al cambiar de tema todo pasa a la vez, sin saltos: jdc-nav.js pone la clase mientras dura */
+.cambia-tema,.cambia-tema *,.cambia-tema *::before,.cambia-tema *::after{transition:background-color .24s ease,border-color .24s ease,color .24s ease,fill .24s ease,stroke .24s ease!important}
+::selection{background:color-mix(in srgb,var(--grad-a) 30%,transparent)}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
 
 /* --- Fondo: difuminados quietos --- */
@@ -106,7 +111,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;ba
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
 .nav-links{display:flex;align-items:center;gap:20px}
 .nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
-.nav-links a{position:relative}
+.nav-links a{position:relative;transition:color .15s ease}
 .nav-links a:hover{color:var(--link)}
 /* Sección activa: la marca el script de sección activa de cada página */
 .nav-links a.active{color:var(--text);font-weight:700}
@@ -114,11 +119,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;ba
 .lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
   background:var(--panel);flex-shrink:0}
 .lang-toggle button{font-family:var(--sans);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
-  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer}
+  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer;transition:background-color .15s ease,color .15s ease}
 .lang-toggle button.active{background:var(--panel-2);color:var(--text)}
 .theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
-  font-size:var(--fs-body);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.theme-toggle:hover{border-color:var(--link)}
+  padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .15s ease,color .15s ease}
+.theme-toggle:hover{border-color:var(--link);color:var(--link)}
+/* El botón va vacío, con aria-label. Muestra a qué tema se pasa: luna en claro, sol en oscuro. Mismo trazo que los demás íconos */
+.theme-toggle::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z'/%3E%3C/svg%3E") center/contain no-repeat}
+body.theme-dark .theme-toggle::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/%3E%3C/svg%3E")}
 .nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
   cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
 .nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
@@ -337,7 +345,7 @@ body.modal-open{overflow:hidden}
 /* --- Movimiento reducido --- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .sec-title,.sec-head::after,.cap,.btn,.nav-home,.piece-nav a{transition:none}
+  .sec-title,.sec-head::after,.cap,.btn,.nav-home,.piece-nav a,.cambia-tema,.cambia-tema *,.cambia-tema *::before,.cambia-tema *::after{transition:none!important}
 }
 
 /* --- Impresión: la navegación no se imprime --- */
@@ -372,7 +380,7 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 </script>
 
 <a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
-<nav class="topnav" aria-label="Principal" data-es-aria="Principal" data-en-aria="Main"><div class="topnav-inner"><a class="nav-home" data-int href="https://jdc-portafolio.vercel.app/"><span data-es="Inicio" data-en="Home">Inicio</span></a><a class="brand-block" data-int href="https://jdc-portafolio.vercel.app/" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano&#x27;s portfolio"><span class="brand-name">Juan David Cano</span></a><div class="nav-right"><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es" class="active" lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div><button class="theme-toggle" id="tema" type="button" aria-label="Cambiar tema claro u oscuro" data-es-aria="Cambiar tema claro u oscuro" data-en-aria="Switch light or dark theme">☀</button></div></div></nav>
+<nav class="topnav" aria-label="Principal" data-es-aria="Principal" data-en-aria="Main"><div class="topnav-inner"><a class="nav-home" data-int href="https://jdc-portafolio.vercel.app/"><span data-es="Inicio" data-en="Home">Inicio</span></a><a class="brand-block" data-int href="https://jdc-portafolio.vercel.app/" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano&#x27;s portfolio"><span class="brand-name">Juan David Cano</span></a><div class="nav-right"><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es" class="active" lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div><button class="theme-toggle" id="tema" type="button" aria-label="Cambiar tema claro u oscuro" data-es-aria="Cambiar tema claro u oscuro" data-en-aria="Switch light or dark theme"></button></div></div></nav>
 <main class="wrap" id="contenido">
 <div class="e404"><span class="num">404</span><h1 data-es="Esta página no existe" data-en="This page does not exist">Esta página no existe</h1><p data-es="La dirección cambió o está mal escrita. Desde el portafolio puedes llegar a todas las piezas." data-en="The address changed or was mistyped. You can reach every piece from the portfolio.">La dirección cambió o está mal escrita. Desde el portafolio puedes llegar a todas las piezas.</p><a class="btn primary" data-int href="https://jdc-portafolio.vercel.app/"><span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span></a></div>
 
@@ -392,11 +400,11 @@ $('tema').addEventListener('click',function(){var o=B.classList.toggle('theme-da
 var nb=$('navBurger'),nl=$('navLinks');
 if(nb&&nl){nb.onclick=function(){nb.setAttribute('aria-expanded',nl.classList.toggle('open'))};
 nl.addEventListener('click',function(e){if(e.target.closest('a')){nl.classList.remove('open');nb.setAttribute('aria-expanded',false)}})}
-/* Capturas: <button data-z="imagen-grande.png"> dentro de .cap amplía la imagen; sin valor, usa la misma */
+/* Capturas: <button data-z="imagen-grande.png"> dentro de .cap amplía la imagen; sin valor, usa la misma. Con una imagen por tema, cada <img> lleva la suya en data-g */
 var zs=D.querySelectorAll('.cap button[data-z]');if(zs.length){var zb=B.appendChild(D.createElement('div')),zi=zb.appendChild(D.createElement('img')),zf;
 zb.className='ampliar';zb.setAttribute('role','dialog');zb.setAttribute('aria-modal','true');zb.tabIndex=-1;
 var zc=function(){zb.classList.remove('on');if(zf)zf.focus()};
-zs.forEach(function(b){b.addEventListener('click',function(){var m=b.querySelector('img');zf=b;zi.src=b.dataset.z||m.src;zi.alt=m.alt;zb.setAttribute('aria-label',m.alt||b.getAttribute('aria-label'));zb.classList.add('on');zb.focus()})});
+zs.forEach(function(b){b.addEventListener('click',function(){var m=[].filter.call(b.querySelectorAll('img'),function(x){return x.offsetParent})[0]||b.querySelector('img');zf=b;zi.src=m.dataset.g||b.dataset.z||m.src;zi.alt=m.alt;zb.setAttribute('aria-label',m.alt||b.getAttribute('aria-label'));zb.classList.add('on');zb.focus()})});
 zb.addEventListener('click',zc);addEventListener('keydown',function(e){if(e.key==='Escape'&&zb.classList.contains('on'))zc()})}})();
 </script>
 <script id="jdc-nav">
@@ -412,7 +420,10 @@ var t=D.createElement('span');t.className='sr-only sr-ext';t.setAttribute('data-
 a.appendChild(t);a.rel='noopener noreferrer'});
 D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
 D.querySelectorAll('[data-es-aria]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-'+l+'-aria'))});
-var b=D.querySelector('.theme-toggle');if(b)b.textContent=tema()==='dark'?'☀':'🌙'}
+/* El ícono del tema lo dibuja la hoja de estilos; aquí, el color de la barra del navegador en el celular */
+var m=D.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(B).getPropertyValue('--ink').trim()}
+/* Cambio de tema sin saltos */
+var ct;D.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.theme-toggle'))return;B.classList.add('cambia-tema');clearTimeout(ct);ct=setTimeout(function(){B.classList.remove('cambia-tema')},320)},true);
 /* Si la dirección trae ?lang o ?theme, sigue al día cuando la persona los cambia */
 function direccion(){try{var u=new URL(location.href),p=u.searchParams,c=false;
 [['lang',lang()],['theme',tema()]].forEach(function(x){if(p.has(x[0])&&p.get(x[0])!==x[1]){p.set(x[0],x[1]);c=true}});
